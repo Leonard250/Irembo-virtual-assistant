@@ -205,6 +205,8 @@ CRITICAL RULES:
 
 PLEASE MAKE SURE YOU REQUEST THE USER TO PROVIDE ALL THE INFORMATION REQUIRED TO COMPLETE
 THE REQUESTED SERVICE APPLICATION, REFERRING TO THE SUPPORTING DOCUMENT.
+
+Please always use english language only
 """
 
 
@@ -238,10 +240,14 @@ def get_rag_context(query: str) -> str:
     return "\n\n".join(chunks)
 
 
+# ================================================================
+# FIX: convo_call — always returns a dict, never a raw string
+# ================================================================
 def convo_call(messages: list) -> dict:
     """
     Single entry point for ALL agent responses.
     Every spoken word in the application flows through here.
+    Always returns a dict with at least {"action": ..., "message": ...}.
     """
     latest_user_msg = ""
     for m in reversed(messages):
@@ -271,18 +277,29 @@ Instructions:
 
     raw = response.content[0].text.strip()
     print(f"[ConvoAgent] {raw}")
-
     print("call response", response)
 
-    try:
-        return json.loads(raw)
+    # Strip markdown code fences if present (e.g. ```json ... ```)
+    cleaned = raw
+    if cleaned.startswith("```"):
+        parts = cleaned.split("```")
+        # parts[1] contains the fenced content, possibly prefixed with "json\n"
+        if len(parts) >= 2:
+            cleaned = parts[1]
+            if cleaned.lower().startswith("json"):
+                cleaned = cleaned[4:]
+            cleaned = cleaned.strip()
 
-    except:
-        return raw
-    
-    
-   
-    
+    try:
+        result = json.loads(cleaned)
+        if isinstance(result, dict):
+            return result
+        # Parsed successfully but not a dict (e.g. a JSON array or scalar)
+        return {"action": "status", "message": str(result)}
+    except (json.JSONDecodeError, ValueError):
+        # Model returned plain text — wrap it so callers always get a dict
+        # Treat it as a clarify message so the conversation can continue
+        return {"action": "clarify", "message": raw}
 
 
 def convo_speak(trigger: str, convo_history: list) -> str:
@@ -301,7 +318,7 @@ def convo_speak(trigger: str, convo_history: list) -> str:
 
 
 # ================================================================
-# CONVERSATION LOOP
+# CONVERSATION LOOP — FIX: guard against non-dict action
 # ================================================================
 def conversation_loop(convo_history: list) -> str | None:
     """
@@ -312,30 +329,55 @@ def conversation_loop(convo_history: list) -> str | None:
     while True:
         action = convo_call(convo_history)
 
-        if action["action"] == "clarify":
-            speak(action["message"])
-            convo_history.append({"role": "assistant", "content": action["message"]})
+        # Safety net: convo_call always returns a dict now, but guard anyway
+        if not isinstance(action, dict):
+            action = {"action": "clarify", "message": str(action)}
+
+        # Ensure "action" key exists with a sensible default
+        action_type = action.get("action", "clarify")
+
+        if action_type == "clarify":
+            message = action.get("message", "")
+            if message:
+                speak(message)
+                convo_history.append({"role": "assistant", "content": message})
             answer = listen_for_answer()
             convo_history.append({"role": "user", "content": answer})
 
-        elif action["action"] == "start_task":
-            speak(action["message"])
-            convo_history.append({"role": "assistant", "content": action["message"]})
-            return action["task"]
+        elif action_type == "start_task":
+            message = action.get("message", "")
+            if message:
+                speak(message)
+                convo_history.append({"role": "assistant", "content": message})
+            return action.get("task", convo_history[0]["content"])
 
-        elif action["action"] in ("error", "done"):
-            speak(action["message"])
-            convo_history.append({"role": "assistant", "content": action["message"]})
+        elif action_type in ("error", "done"):
+            message = action.get("message", "")
+            if message:
+                speak(message)
+                convo_history.append({"role": "assistant", "content": message})
             return None
 
         else:
-            # Fallback — ask ConvoAgent how to proceed
-            fallback = convo_speak(
-                "The system is about to start the browser task. "
-                "Please tell the user in a friendly way that you are on it.",
-                convo_history,
-            )
-            return convo_history[0]["content"]
+            # ask_user, narrate, status, or any unexpected action type —
+            # speak the message and ask ConvoAgent how to proceed next
+            message = action.get("message", "")
+            if message:
+                speak(message)
+                convo_history.append({"role": "assistant", "content": message})
+
+            # If it's ask_user we still need a user reply
+            if action_type == "ask_user":
+                answer = listen_for_answer()
+                convo_history.append({"role": "user", "content": answer})
+            else:
+                # For status/narrate/unknown — let ConvoAgent decide next step
+                fallback = convo_speak(
+                    "The system is about to start the browser task. "
+                    "Please tell the user in a friendly way that you are on it.",
+                    convo_history,
+                )
+                return convo_history[0]["content"]
 
 
 # ================================================================
@@ -640,7 +682,6 @@ def narrate_result(result_text: str, convo_history: list):
     action = convo_call(convo_history)
     message = action.get("message", "")
     if not message:
-        # Ask ConvoAgent explicitly if the first call returned empty
         convo_history.append({
             "role": "user",
             "content": "Please summarise the outcome for the user in a friendly way."
@@ -667,7 +708,6 @@ def rephrase_question(raw_question: str, convo_history: list) -> str:
     action = convo_call(convo_history)
     rephrased = action.get("message", "")
     if not rephrased:
-        # Last-resort fallback: ask ConvoAgent again with a simpler prompt
         convo_history.append({
             "role": "user",
             "content": f"Please ask the user: {raw_question}"
@@ -835,7 +875,9 @@ def handle_request(initial_utterance: str) -> bool:
     return False
 
 
-
+# ================================================================
+# MAIN ENTRY POINT
+# ================================================================
 def main():
     # Startup greeting — fully generated by ConvoAgent
     startup_history: list = []
@@ -857,7 +899,6 @@ def main():
         set_listening(False)
 
         if classify_command(command) == "exit":
-            # Farewell also comes from ConvoAgent
             farewell_history: list = [
                 {"role": "user", "content": "The user said goodbye and is exiting."}
             ]
