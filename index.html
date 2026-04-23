@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Irembo Voice Assistant</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0A1628;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.status {
+    margin: 10px;
+    font-size: 1rem;
+    color: #FAD12B;
+}
+
+button {
+    padding: 20px 40px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 12px;
+    background: #004F9F;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #003580;
+}
+
+.log {
+    margin-top: 30px;
+    width: 80%;
+    max-width: 600px;
+    height: 200px;
+    overflow-y: auto;
+    background: #111;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🇷🇼 Irembo Voice Assistant</h1>
+<div class="status" id="status">Idle</div>
+
+<button id="startBtn">Start Assistant</button>
+
+<div class="log" id="log"></div>
+
+<script>
+const statusEl = document.getElementById("status");
+const logEl = document.getElementById("log");
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const recognition = new SpeechRecognition();
+
+recognition.continuous = true;
+recognition.interimResults = false;
+recognition.lang = "en-US";
+
+const synth = window.speechSynthesis;
+
+function log(text) {
+    logEl.innerHTML += "<div>" + text + "</div>";
+    logEl.scrollTop = logEl.scrollHeight;
+}
+
+function setStatus(text) {
+    statusEl.innerText = text;
+}
+
+function speak(text, callback=null) {
+    setStatus("Speaking...");
+    const utter = new SpeechSynthesisUtterance(text);
+
+    utter.onend = () => {
+        setStatus("Listening...");
+        if (callback) callback();
+    };
+
+    synth.speak(utter);
+}
+
+async function getAIResponse(userText) {
+    // 🔥 TEMP (we connect backend later)
+    return "You said " + userText;
+}
+
+document.getElementById("startBtn").onclick = () => {
+    speak("Hello. Welcome to Irembo assistant. How can I help you?", () => {
+        recognition.start();
+    });
+};
+
+recognition.onresult = async (event) => {
+    const text = event.results[event.results.length - 1][0].transcript;
+
+    log("<b>You:</b> " + text);
+    setStatus("Thinking...");
+
+    const response = await getAIResponse(text);
+
+    log("<b>Assistant:</b> " + response);
+
+    speak(response);
+};
+
+recognition.onerror = (event) => {
+    console.error(event.error);
+    setStatus("Error: " + event.error);
+};
+
+recognition.onend = () => {
+    // restart automatically (continuous loop)
+    recognition.start();
+};
+
+</script>
+
+</body>
+</html>
