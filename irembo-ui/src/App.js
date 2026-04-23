@@ -18,9 +18,7 @@ function App() {
     setStatus("Listening...");
 
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-
     const mediaRecorder = new MediaRecorder(stream);
-    mediaRecorderRef.current = mediaRecorder;
 
     audioChunks.current = [];
 
@@ -31,7 +29,6 @@ function App() {
     mediaRecorder.onstop = async () => {
       const audioBlob = new Blob(audioChunks.current, { type: "audio/wav" });
 
-      // Send to backend
       const formData = new FormData();
       formData.append("audio", audioBlob);
 
@@ -55,30 +52,25 @@ function App() {
 
     mediaRecorder.start();
 
-    // Auto stop after 4 sec (you can improve later)
     setTimeout(() => {
       mediaRecorder.stop();
     }, 4000);
   };
 
   return (
-    <div className="h-screen flex flex-col items-center justify-center bg-gray-900 text-white">
-
+    <div className="h-screen flex flex-col items-center justify-center bg-black text-white">
       <h1 className="text-3xl mb-6">🔊 Irembo Voice Assistant</h1>
 
-      <p className="text-xl mb-10 text-center px-10">
-        {text}
-      </p>
+      <p className="text-xl mb-10 text-center px-10">{text}</p>
 
       <button
         onClick={startRecording}
-        className="bg-blue-500 hover:bg-blue-700 text-white text-4xl rounded-full w-40 h-40 flex items-center justify-center shadow-lg"
+        className="bg-blue-500 text-white text-4xl rounded-full w-40 h-40 flex items-center justify-center"
       >
         🎤
       </button>
 
       <p className="mt-6">Status: {status}</p>
-
     </div>
   );
 }

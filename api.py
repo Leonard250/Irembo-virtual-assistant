@@ -34,4 +34,5 @@ async def chat(payload: dict):
         "content": response
     })
 
-    return {"response": response}
+    return {"response": response}   
+    
