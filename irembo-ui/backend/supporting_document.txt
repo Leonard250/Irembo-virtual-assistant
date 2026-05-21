@@ -1,0 +1,18 @@
+
+For each service, You will be requested to login; 
+
+if the user choose to login as guest, he will be required to provide his national ID number and phone number and user will need to fill in OTP sent to 
+the number provided later.
+if the user choose to login using his account, he will be required to provide his email or phone number and password.
+
+1. birth services on irembo platform
+these are made up of 2 services: birth record and birth certificate.
+ The first one cost 1500 and second one costs 500. to apply for birth certificate you must clarify whether you applying for 
+yourself or whether it is for yourself. then you will need to provide the details for processing office (District and sectorjali) and reason for the request: there are only 6 reasons you are supposed to choose from
+-government services, bank,insurance, embassy documents,education and work. if the user provided the phone number use it later for sending him the notification about the application if he provided the email use the email
+if you are applying for your kid you will need to provide child id. 
+
+birth record on irembo platform
+applying for birth record is 1500 rwf, you will need to specify whether you are apply for yourself  or if it is for you kid. you need to provide details such as processing office (District and sector )
+and the reason for making the application.
+

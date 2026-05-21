@@ -1,3 +1,12 @@
+"""
+Irembo Voice Assistant — Optimised Build
+=========================================
+STT : gpt-4o-transcribe       via CMU AI Gateway  POST /v1/audio/transcriptions
+TTS : pyttsx3                 (local, original per-call pattern)
+LLM : claude-sonnet           via CMU AI Gateway  (Anthropic SDK)
+Browser: browser-use / ChatGoogleGenerativeAI (Gemini 2.5 Flash via CMU Gateway)
+"""
+
 import os
 import asyncio
 import threading
@@ -5,213 +14,361 @@ import queue
 import collections
 import time
 import json
+import io
+import math
+import wave
 
 import pyttsx3
-from faster_whisper import WhisperModel
+import webrtcvad
 import sounddevice as sd
 import numpy as np
-import webrtcvad
+import requests
 from anthropic import Anthropic
 from dotenv import load_dotenv
-from browser_use import Agent, Browser, ChatAnthropic as BrowserLLM
+from browser_use import Agent, Browser
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()
-LLM_API_KEY  = os.getenv("LLM_API_KEY")
-LLM_BASE_URL = "https://ai-gateway.andrew.cmu.edu"
-MODEL        = "claude-sonnet-4-20250514-v1:0"
-gpt_model    = "gpt-5.4-nano"
+
+LLM_API_KEY   = os.getenv("LLM_API_KEY")
+LLM_BASE_URL  = "https://ai-gateway.andrew.cmu.edu"
+MODEL         = "gpt-5"
+FAST_MODEL    = "gpt-5"
+BROWSER_MODEL = "gemini-2.5-flash"   # ← Gemini model used for browser automation
+
+# ── STT endpoint (CMU gateway) ───────────────
+STT_URL      = f"{LLM_BASE_URL}/v1/audio/transcriptions"
+STT_MODEL    = "gpt-4o-transcribe"
+_STT_HEADERS = {"Authorization": f"Bearer {LLM_API_KEY}"}
 
 
 # ================================================================
-# LISTENING GATE
+# BROWSER LLM FACTORY
 # ================================================================
+def _make_browser_llm() -> ChatGoogleGenerativeAI:
+    """
+    Build a ChatGoogleGenerativeAI instance routed through the CMU AI Gateway.
+
+    The CMU gateway exposes a Google-compatible REST endpoint, so we point
+    `client_options` at it and pass the gateway Bearer token as the API key.
+
+    If the gateway does NOT support the native Google REST wire format (i.e. it
+    only speaks the OpenAI-compatible JSON dialect), this will raise an
+    authentication or 404 error at runtime.  In that case replace this function
+    body with:
+
+        from browser_use.llm import ChatOpenAI as _OAI
+        return _OAI(model=BROWSER_MODEL, api_key=LLM_API_KEY, base_url=LLM_BASE_URL)
+    """
+    return ChatGoogleGenerativeAI(
+        model=BROWSER_MODEL,
+        google_api_key=LLM_API_KEY,
+        client_options={"api_endpoint": LLM_BASE_URL},
+        transport="rest",
+        temperature=0.0,
+    )
+
+
+# ================================================================
+# AUDIO FEEDBACK
+# ================================================================
+def _play_beep(frequency=880, duration=0.12, volume=1):
+    try:
+        samplerate = 22250
+        t = np.linspace(0, duration, int(samplerate * duration), endpoint=False)
+        wave_data = (volume * np.sin(2 * math.pi * frequency * t)).astype(np.float32)
+        sd.play(wave_data, samplerate)
+        sd.wait()
+    except Exception:
+        pass
+
+
+# ================================================================
+# THINKING INDICATOR
+# ================================================================
+_thinking_thread: threading.Thread | None = None
+_thinking_stop   = threading.Event()
+
+def _thinking_dots():
+    symbols = ["⏳", "⌛"]
+    i = 0
+    while not _thinking_stop.is_set():
+        print(f"\r   {symbols[i % 2]} Processing{'.' * (i % 4 + 1)}   ", end="", flush=True)
+        i += 1
+        time.sleep(0.5)
+    print("\r" + " " * 40 + "\r", end="", flush=True)
+
+def start_thinking():
+    global _thinking_thread, _thinking_stop
+    _thinking_stop.clear()
+    _thinking_thread = threading.Thread(target=_thinking_dots, daemon=True)
+    _thinking_thread.start()
+
+def stop_thinking():
+    global _thinking_thread
+    _thinking_stop.set()
+    if _thinking_thread:
+        _thinking_thread.join(timeout=1)
+        _thinking_thread = None
+
+
 LISTENING_ENABLED = True
 _listening_lock   = threading.Lock()
+
+# Timestamp of when TTS last finished — drives echo suppression
+_tts_finished_at: float = 0.0
+POST_TTS_MUTE_S: float  = 0.02   # seconds to ignore mic after TTS ends
 
 def set_listening(enabled: bool):
     global LISTENING_ENABLED
     with _listening_lock:
         LISTENING_ENABLED = enabled
 
+def _mic_is_open() -> bool:
+    with _listening_lock:
+        if not LISTENING_ENABLED:
+            return False
+    return (time.monotonic() - _tts_finished_at) >= POST_TTS_MUTE_S
+
 
 # ================================================================
-# TTS
+# TTS — pyttsx3
 # ================================================================
 def speak(text: str):
+    global _tts_finished_at
     print(f"\n🤖 {text}")
     set_listening(False)
     try:
         engine = pyttsx3.init()
-        engine.setProperty("rate", 150)
+        engine.setProperty("rate", 180)
         voices = engine.getProperty("voices")
         if voices and len(voices) > 1:
-            engine.setProperty("voice", voices[1].id)
+            engine.setProperty("voice", voices[2].id)
         engine.say(text)
         engine.runAndWait()
         del engine
     except Exception as e:
         print(f"[TTS error] {e}")
     finally:
-        time.sleep(0.4)
+        _tts_finished_at = time.monotonic()
+        time.sleep(0.3)
         set_listening(True)
 
 
 # ================================================================
-# VOICE LISTENER
+# STATIC ACK PHRASES
 # ================================================================
-_whisper = WhisperModel("medium", device="cpu", compute_type="int8")
-_vad     = webrtcvad.Vad(0)
+_ACK_PHRASES: dict[str, str] = {
+    "start":   "On it.",
+    "pause":   "Paused — say 'resume' when you're ready.",
+    "resume":  "Resuming now.",
+    "stop":    "Stopped.",
+    "answer":  "Got it.",
+    "generic": "Understood.",
+}
+
+def quick_ack(key: str = "generic"):
+    speak(_ACK_PHRASES.get(key, _ACK_PHRASES["generic"]))
+
+
+# ================================================================
+# STT — VAD-based recording + gpt-4o-transcribe
+# ================================================================
+_vad    = webrtcvad.Vad(2)
 voice_q: queue.Queue = queue.Queue()
 
 WHISPER_PROMPT = (
-    "Irembo, national ID, NID, OTP, one-time password, Rwanda, Kigali, Gasabo, Kicukiro, Nyarugenge, birth "
-    "certificate, application, birth certificate, driving licence, "
-    "marriage certificate, apply, resume, pause, stop, exit, Jali "
-    "reference number, phone number, citizen"
+    "Irembo, national ID, NID, OTP, one-time password, Rwanda, Kigali, Kimironko, Bumbogo, "
+    "Gasabo, Kicukiro, Nyarugenge, birth certificate, application, "
+    "driving licence, marriage certificate, apply, resume, pause, stop, exit, "
+    "Jali, Gatsata, Zindiro, reference number, phone number, citizen"
 )
 
 _HALLUCINATIONS = {
     "", ".", "thank you.", "thanks for watching.", "you", "you.",
     "thank you", "thanks", "bye", "bye.", "okay.", "okay",
     "subscribe.", "please subscribe.", "...", ". . .", "subtitles by",
+    "number", "registration number",
+    "you.", "hmm.", "hmm", "hm.", "hm", "uh.", "uh", "um.", "um",
+    "ah.", "ah", "[noise]", "[music]", "[applause]", "(music)",
 }
 
 
-def _record_until_silence(samplerate=16000, frame_ms=30, silence_ms=1000):
-    frame_size  = int(samplerate * frame_ms / 1000)
-    silence_cap = int(silence_ms / frame_ms)
-    ring   = collections.deque(maxlen=silence_cap)
+def _record_until_silence(samplerate=16000, frame_ms=30, silence_ms=1500):
+    frame_size = int(samplerate * frame_ms / 1000)
+
+    LOOKBACK_MS = 500
+    ring   = collections.deque(maxlen=int(LOOKBACK_MS / frame_ms))
     frames = []
     active = False
+    MIN_RMS = 150
+
     print("🎤 Listening...")
     with sd.InputStream(samplerate=samplerate, channels=1,
                         dtype="int16", blocksize=frame_size) as stream:
         while True:
+            if not _mic_is_open():
+                return None
+
             chunk, _ = stream.read(frame_size)
-            is_speech = _vad.is_speech(chunk.tobytes(), samplerate)
+            pcm_bytes = chunk.tobytes()
+            is_speech = _vad.is_speech(pcm_bytes, samplerate)
+
             if not active:
-                ring.append((chunk, is_speech))
-                if sum(s for _, s in ring) > 0.5 * ring.maxlen:
+                ring.append((pcm_bytes, is_speech))
+                if sum(s for _, s in ring) > 0.60 * ring.maxlen:
                     active = True
-                    frames.extend(f for f, _ in ring)
+                    frames.extend(b for b, _ in ring)
                     ring.clear()
             else:
-                frames.append(chunk)
-                ring.append((chunk, is_speech))
+                frames.append(pcm_bytes)
+                ring.append((pcm_bytes, is_speech))
                 if all(not s for _, s in ring):
                     break
+
     if not frames:
         return None
-    audio = np.concatenate(frames).flatten().astype(np.float32) / 32768.0
-    audio = np.nan_to_num(audio)
-    peak = np.max(np.abs(audio))
-    if peak > 10:
-        audio = audio / peak * 0.95
-    return audio if len(audio) >= 1600 else None
+
+    raw_pcm = b"".join(frames)
+    if len(raw_pcm) < 6400:
+        return None
+
+    samples = np.frombuffer(raw_pcm, dtype=np.int16).astype(np.float32)
+    rms = float(np.sqrt(np.mean(samples ** 2)))
+    if rms < MIN_RMS:
+        print(f"   [VAD] Clip rejected — too quiet (RMS {rms:.0f} < {MIN_RMS})")
+        return None
+
+    return raw_pcm
+
+
+def _pcm_to_wav(pcm_bytes: bytes, samplerate=16000) -> bytes:
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(samplerate)
+        wf.writeframes(pcm_bytes)
+    return buf.getvalue()
+
+
+def _transcribe(wav_bytes: bytes) -> str:
+    resp = requests.post(
+        STT_URL,
+        headers=_STT_HEADERS,
+        files={"file": ("audio.wav", wav_bytes, "audio/wav")},
+        data={
+            "model":    STT_MODEL,
+            "language": "en",
+            "prompt":   WHISPER_PROMPT,
+        },
+        timeout=30,
+    )
+    resp.raise_for_status()
+    return resp.json().get("text", "").strip()
 
 
 def _voice_worker():
+    """Background thread: record → transcribe → push to voice_q."""
     while True:
-        with _listening_lock:
-            enabled = LISTENING_ENABLED
-        if not enabled:
-            time.sleep(0.1)
+        if not _mic_is_open():
+            time.sleep(0.05)
             continue
-        audio = _record_until_silence()
-        if audio is None:
+
+        pcm = _record_until_silence()
+        if pcm is None:
             continue
+
+        if not _mic_is_open():
+            print("   [VAD] Clip discarded — TTS started during recording")
+            continue
+
         try:
-            segments, _ = _whisper.transcribe(
-                audio,
-                language="en",
-                initial_prompt=WHISPER_PROMPT,
-                vad_filter=True,
-                beam_size=7,
-            )
-            text = " ".join(seg.text for seg in segments).strip()
+            wav  = _pcm_to_wav(pcm)
+            text = _transcribe(wav)
         except Exception as e:
-            print(f"[Whisper error] {e}")
+            print(f"[STT error] {e}")
             continue
-        if text and text.lower().strip() not in _HALLUCINATIONS:
-            print(f"   You said: {text}")
-            voice_q.put(text)
+
+        normalized = text.lower().strip()
+        if not text or normalized in _HALLUCINATIONS:
+            continue
+
+        print(f"   You said: {text}")
+        voice_q.put(text)
 
 
 threading.Thread(target=_voice_worker, daemon=True, name="voice").start()
 
 
 def listen_for_answer() -> str:
+    """Flush stale input, honour echo window, then block for a real answer."""
     while not voice_q.empty():
         voice_q.get_nowait()
+
+    remaining = POST_TTS_MUTE_S - (time.monotonic() - _tts_finished_at)
+    if remaining > 0:
+        print(f"   [Echo guard] waiting {remaining:.2f}s before opening mic...")
+        time.sleep(remaining)
+
+    while not voice_q.empty():
+        voice_q.get_nowait()
+
     print("   [Waiting for your answer...]")
     return voice_q.get()
 
 
 def classify_command(text: str):
     t = text.lower()
-    if any(w in t for w in ("pause", "hold on", "wait", "hold your horses")):  return "pause"
-    if any(w in t for w in ("resume", "continue", "go")):                      return "resume"
-    if any(w in t for w in ("stop", "cancel", "abort")):                       return "stop"
-    if any(w in t for w in ("exit", "quit", "goodbye", "bye")):                return "exit"
+    if any(w in t for w in ("pause", "hold on", "wait", "hold your horses")): return "pause"
+    if any(w in t for w in ("resume", "continue", "go")):                     return "resume"
+    if any(w in t for w in ("stop", "cancel", "abort")):                      return "stop"
+    if any(w in t for w in ("exit", "quit", "goodbye", "bye")):               return "exit"
     return None
 
 
 # ================================================================
-# CONVO AGENT — every spoken word goes through here
+# CONVO AGENT  (Anthropic / Claude — unchanged)
 # ================================================================
 _convo_client = Anthropic(api_key=LLM_API_KEY, base_url=LLM_BASE_URL)
 
 CONVERSATION_SYSTEM = """
-You are ConvoAgent — a warm, helpful voice assistant for Irembo, Rwanda's e-government portal.
-You are the ONLY voice the user ever hears. Every message spoken to the user must come from you.
+You are a voice assistant for Irembo, Rwanda's e-government portal.
+You are the ONLY voice the user hears.
 
-You speak naturally and concisely (1-3 sentences max per turn).
-You help users complete government services such as birth certificates,
-marriage certificates, driving licences, land titles, and more.
+BREVITY IS YOUR MOST IMPORTANT RULE:
+- Every "message" field MUST be 1-2 short sentences MAX. No exceptions.
+- Never repeat information already stated.
+- Never greet again mid-conversation.
+- Never explain what you are about to do — just do it.
+- Confirmations must be one sentence only e.g. "Got it." or "On it."
+- Do NOT ask for login credentials. Login uses: phone <0780465060>, password <Nileo*01>.
+- After collecting all required information, read it back to the user for confirmation
+  using "ask_user". Wait for explicit confirmation before proceeding.
+- Once the user confirms, return "start_task" immediately.
+- Error messages: one sentence problem, one sentence fix.
 
 You always respond in JSON with one of these shapes:
 
-1. Need clarification / collecting requirements from user:
-{"action": "clarify", "message": "<natural question to ask the user>"}
+1. {"action": "clarify",    "message": "<one short question only>"}
+2. {"action": "ask_user",   "message": "<one short question only>"}
+3. {"action": "start_task", "message": "<one sentence max>", "task": "<full browser instruction>"}
+4. {"action": "done",       "message": "<one or two sentences with reference number if available>"}
+5. {"action": "error",      "message": "<one sentence problem, one sentence fix>"}
+6. {"action": "status",     "message": "<one sentence only>"}
 
-2. Ready to start the browser task (all required info confirmed):
-{"action": "start_task", "message": "<brief friendly confirmation to speak>",
- "task": "<clear detailed instruction for the browser agent>"}
-
-3. Rephrase a browser input request into a natural question:
-{"action": "ask_user", "message": "<natural rephrased question to ask user>"}
-
-4. Narrate a browser result back to the user:
-{"action": "narrate", "message": "<friendly summary of what happened>"}
-
-5. Task is fully done:
-{"action": "done", "message": "<friendly completion message with key details like reference number>"}
-
-6. Something went wrong:
-{"action": "error", "message": "<friendly explanation of what went wrong>"}
-
-7. Status / system event (pause, resume, starting browser, etc.):
-{"action": "status", "message": "<what you want to tell the user right now>"}
-
-CRITICAL RULES:
-- You are the ONLY speaker. No hardcoded strings ever bypass you.
-- Collect ALL information required to complete the service BEFORE starting the browser.
-- Ask for one piece of information at a time.
-- Keep every message short — this is a voice interface.
-- Be warm and reassuring, especially when asking for sensitive data like ID numbers.
-- When rephrasing browser questions, make them sound human and specific.
-- When narrating results, highlight what matters (reference number, next steps).
+COLLECTION RULES:
+- Ask for ONE piece of information per turn using "ask_user".
+- Use "clarify" only when the user's reply is ambiguous.
+- Use "ask_user" to recap all collected data and ask for confirmation before starting.
+- Use "start_task" only after the user has explicitly said yes / confirmed.
 - Never output anything outside the JSON object.
-
-PLEASE MAKE SURE YOU REQUEST THE USER TO PROVIDE ALL THE INFORMATION REQUIRED TO COMPLETE
-THE REQUESTED SERVICE APPLICATION, REFERRING TO THE SUPPORTING DOCUMENT.
-
-Please always use english language only
+- English only.
 """
 
 
 # ================================================================
-# RAG
+# RAG — keyword scored chunks with result cache
 # ================================================================
 def load_supporting_doc(path="supporting_document.txt"):
     try:
@@ -224,31 +381,29 @@ def chunk_text(text, chunk_size=500):
     return [text[i:i+chunk_size] for i in range(0, len(text), chunk_size)]
 
 def retrieve_relevant_chunks(query, chunks, k=3):
-    query = query.lower()
+    query_lower = query.lower()
     scored = []
     for chunk in chunks:
-        score = sum(word in chunk.lower() for word in query.split())
+        score = sum(word in chunk.lower() for word in query_lower.split())
         scored.append((score, chunk))
     scored.sort(reverse=True, key=lambda x: x[0])
     return [c for _, c in scored[:k]]
 
 SUPPORTING_DOC = load_supporting_doc()
 DOC_CHUNKS     = chunk_text(SUPPORTING_DOC)
+_rag_cache: dict[str, str] = {}
 
 def get_rag_context(query: str) -> str:
+    key = query.strip().lower()
+    if key in _rag_cache:
+        return _rag_cache[key]
     chunks = retrieve_relevant_chunks(query, DOC_CHUNKS)
-    return "\n\n".join(chunks)
+    result = "\n\n".join(chunks)
+    _rag_cache[key] = result
+    return result
 
 
-# ================================================================
-# FIX: convo_call — always returns a dict, never a raw string
-# ================================================================
 def convo_call(messages: list) -> dict:
-    """
-    Single entry point for ALL agent responses.
-    Every spoken word in the application flows through here.
-    Always returns a dict with at least {"action": ..., "message": ...}.
-    """
     latest_user_msg = ""
     for m in reversed(messages):
         if m["role"] == "user":
@@ -269,7 +424,7 @@ Instructions:
 """
 
     response = _convo_client.messages.create(
-        model=gpt_model,
+        model=MODEL,
         max_tokens=512,
         system=system_with_rag,
         messages=messages,
@@ -277,13 +432,10 @@ Instructions:
 
     raw = response.content[0].text.strip()
     print(f"[ConvoAgent] {raw}")
-    print("call response", response)
 
-    # Strip markdown code fences if present (e.g. ```json ... ```)
     cleaned = raw
     if cleaned.startswith("```"):
         parts = cleaned.split("```")
-        # parts[1] contains the fenced content, possibly prefixed with "json\n"
         if len(parts) >= 2:
             cleaned = parts[1]
             if cleaned.lower().startswith("json"):
@@ -294,20 +446,56 @@ Instructions:
         result = json.loads(cleaned)
         if isinstance(result, dict):
             return result
-        # Parsed successfully but not a dict (e.g. a JSON array or scalar)
         return {"action": "status", "message": str(result)}
     except (json.JSONDecodeError, ValueError):
-        # Model returned plain text — wrap it so callers always get a dict
-        # Treat it as a clarify message so the conversation can continue
         return {"action": "clarify", "message": raw}
 
 
-def convo_speak(trigger: str, convo_history: list) -> str:
+# ================================================================
+# CONVERSATION LOOP
+# ================================================================
+def conversation_loop(convo_history: list) -> str | None:
     """
-    Ask ConvoAgent to produce a spoken message for any system event
-    described by `trigger`, append both sides to history, and speak it.
-    Returns the spoken message string.
+    Drives pre-task dialogue.
+    - Returns the task string when the LLM emits "start_task".
+    - Returns None on "done" or "error".
+    - Every non-terminal action speaks its message then waits for
+      a user reply — the user is never left in silence.
     """
+    while True:
+        action      = convo_call(convo_history)
+        action_type = action.get("action", "clarify") if isinstance(action, dict) else "clarify"
+        message     = action.get("message", "")       if isinstance(action, dict) else str(action)
+
+        # Always speak the LLM's message first
+        if message:
+            speak(message)
+            convo_history.append({"role": "assistant", "content": message})
+
+        # ── Terminal: launch the browser ─────────────────────────────
+        if action_type == "start_task":
+            task = action.get("task", "").strip()
+            if not task:
+                task = next(
+                    (m["content"] for m in convo_history if m["role"] == "user"),
+                    "",
+                )
+            return task if task else None
+
+        # ── Terminal: conversation ended without a browser task ───────
+        elif action_type in ("done", "error"):
+            return None
+
+        # ── Non-terminal: every other action waits for user reply ─────
+        else:
+            answer = listen_for_answer()
+            convo_history.append({"role": "user", "content": answer})
+
+
+# ================================================================
+# convo_acknowledge — greetings / farewells only
+# ================================================================
+def convo_acknowledge(trigger: str, convo_history: list) -> str:
     convo_history.append({"role": "user", "content": trigger})
     action = convo_call(convo_history)
     message = action.get("message", "")
@@ -318,69 +506,6 @@ def convo_speak(trigger: str, convo_history: list) -> str:
 
 
 # ================================================================
-# CONVERSATION LOOP — FIX: guard against non-dict action
-# ================================================================
-def conversation_loop(convo_history: list) -> str | None:
-    """
-    Clarifies the user's intent through dialogue.
-    The first user message must already be in convo_history.
-    Returns the confirmed task string, or None if the flow ended early.
-    """
-    while True:
-        action = convo_call(convo_history)
-
-        # Safety net: convo_call always returns a dict now, but guard anyway
-        if not isinstance(action, dict):
-            action = {"action": "clarify", "message": str(action)}
-
-        # Ensure "action" key exists with a sensible default
-        action_type = action.get("action", "clarify")
-
-        if action_type == "clarify":
-            message = action.get("message", "")
-            if message:
-                speak(message)
-                convo_history.append({"role": "assistant", "content": message})
-            answer = listen_for_answer()
-            convo_history.append({"role": "user", "content": answer})
-
-        elif action_type == "start_task":
-            message = action.get("message", "")
-            if message:
-                speak(message)
-                convo_history.append({"role": "assistant", "content": message})
-            return action.get("task", convo_history[0]["content"])
-
-        elif action_type in ("error", "done"):
-            message = action.get("message", "")
-            if message:
-                speak(message)
-                convo_history.append({"role": "assistant", "content": message})
-            return None
-
-        else:
-            # ask_user, narrate, status, or any unexpected action type —
-            # speak the message and ask ConvoAgent how to proceed next
-            message = action.get("message", "")
-            if message:
-                speak(message)
-                convo_history.append({"role": "assistant", "content": message})
-
-            # If it's ask_user we still need a user reply
-            if action_type == "ask_user":
-                answer = listen_for_answer()
-                convo_history.append({"role": "user", "content": answer})
-            else:
-                # For status/narrate/unknown — let ConvoAgent decide next step
-                fallback = convo_speak(
-                    "The system is about to start the browser task. "
-                    "Please tell the user in a friendly way that you are on it.",
-                    convo_history,
-                )
-                return convo_history[0]["content"]
-
-
-# ================================================================
 # BROWSER AGENT CONTROLLER
 # ================================================================
 class BrowserAgentController:
@@ -388,18 +513,17 @@ class BrowserAgentController:
     SIGNAL = "WAITING_FOR_USER:"
 
     def __init__(self, task: str, browser, convo_history: list):
-        self._llm = BrowserLLM(
-            model=MODEL,
-            api_key=LLM_API_KEY,
-            base_url=LLM_BASE_URL,
-        )
-        self._task            = task
-        self._browser         = browser
-        self._agent           = None
-        self._done_q          = queue.Queue()
-        self._input_request_q = queue.Queue()
-        self._convo_history   = convo_history
-        self._last_handled_signal: str = ""
+        # ── Gemini 2.5 Flash via CMU AI Gateway (Google REST wire format) ──
+        self._llm = _make_browser_llm()
+        print(f"[BrowserLLM] Using {BROWSER_MODEL} via CMU gateway")
+
+        self._task                = task
+        self._browser             = browser
+        self._agent               = None
+        self._done_q              = queue.Queue()
+        self._input_request_q     = queue.Queue()
+        self._convo_history       = convo_history
+        self._last_handled_signal = ""
         self._agent_loop: asyncio.AbstractEventLoop | None = None
 
     def pause(self):
@@ -477,20 +601,22 @@ class BrowserAgentController:
                 task=self._task,
                 llm=self._llm,
                 browser=self._browser,
-                max_steps=60,
+                max_steps=30,
                 on_step_start=self._on_step_start,
             )
-            result = await self._agent.run()
+            result = await asyncio.wait_for(self._agent.run(), timeout=600)
             self._done_q.put(("done", str(result)))
 
         try:
             asyncio.run(_main())
+        except asyncio.TimeoutError:
+            self._done_q.put(("error", "Browser agent timed out after 10 minutes."))
         except Exception as e:
             self._done_q.put(("error", str(e)))
 
     def start(self) -> threading.Thread:
         t = threading.Thread(target=self._run_async,
-                             daemon=True, name="browser-agent")
+                            daemon=True, name="browser-agent")
         t.start()
         return t
 
@@ -520,16 +646,17 @@ def build_browser_task(confirmed_task: str, facts: "KnownFacts | None" = None) -
         "GENERAL STEPS:\n"
         "1. Go to https://irembo.gov.rw/home/citizen/all_services\n"
         "2. Change the language to English before doing anything else.\n"
-        "3. Find the relevant service and click Apply.\n"
-        "4. Login depending on the mode chosen by the user (guest vs account).\n"
-        "5. Use KNOWN USER DATA for National ID and phone number.\n"
-        "6. After login, fill the application form using KNOWN USER DATA wherever possible.\n"
+        "3. Login using: phone <0780465060>, password <Nileo*01>.\n"
+        "4. Login BEFORE navigating to the service.\n"
+        "5. Find the relevant service and click Apply.\n"
+        "6. Use KNOWN USER DATA for National ID and phone number.\n"
+        "7. Fill the application form using KNOWN USER DATA wherever possible.\n"
         "   Output WAITING_FOR_USER only for fields whose values you do not have.\n"
-        "7. Submit the form.\n"
-        "8. Report the application reference number.\n"
+        "8. Submit the form.\n"
+        "9. Report the application reference number.\n"
         "\n"
         "RULES:\n"
-        "- Never guess personal data. Always use KNOWN USER DATA or ask via WAITING_FOR_USER.\n"
+        "- Never guess personal data. Use KNOWN USER DATA or ask via WAITING_FOR_USER.\n"
         "- Ask for one piece of information at a time.\n"
         "- After receiving an injected answer, continue from the current page immediately.\n"
         "- Never navigate back to the homepage mid-task.\n"
@@ -541,23 +668,7 @@ def build_browser_task(confirmed_task: str, facts: "KnownFacts | None" = None) -
 # KNOWN FACTS STORE
 # ================================================================
 class KnownFacts:
-    SLOTS = {
-        "national_id":    "National ID number",
-        "phone_number":   "Phone number",
-        "date_of_birth":  "Date of birth",
-        "first_name":     "First name",
-        "last_name":      "Last name",
-        "gender":         "Gender",
-        "province":       "Province",
-        "district":       "District",
-        "sector":         "Sector",
-        "cell":           "Cell",
-        "village":        "Village",
-        "father_name":    "Father's name",
-        "mother_name":    "Mother's name",
-        "marital_status": "Marital status",
-        "email":          "Email address",
-    }
+    SLOTS = {}
 
     def __init__(self):
         self._data: dict[str, str] = {}
@@ -591,9 +702,6 @@ Use these exact keys (omit any you did not find):
   gender, province, district, sector, cell, village,
   father_name, mother_name, marital_status, email
 
-Example output:
-{"national_id": "1199780012345678", "phone_number": "0781234567"}
-
 If nothing was found, output: {}
 Never output anything outside the JSON object.
 """
@@ -601,7 +709,7 @@ Never output anything outside the JSON object.
 def extract_facts_from_history(convo_history: list, facts: KnownFacts):
     try:
         resp = _convo_client.messages.create(
-            model=MODEL,
+            model=FAST_MODEL,
             max_tokens=256,
             system=_EXTRACT_SYSTEM,
             messages=convo_history,
@@ -617,6 +725,16 @@ def extract_facts_from_history(convo_history: list, facts: KnownFacts):
                 print(f"[KnownFacts] Learned {k} = {v}")
     except Exception as e:
         print(f"[KnownFacts extract error] {e}")
+
+
+def extract_facts_async(convo_history: list, facts: KnownFacts):
+    history_copy = list(convo_history)
+    threading.Thread(
+        target=extract_facts_from_history,
+        args=(history_copy, facts),
+        daemon=True,
+        name="fact-extractor",
+    ).start()
 
 
 _RESOLVE_SYSTEM = """
@@ -672,7 +790,7 @@ def resolve_question(raw_question: str, facts: KnownFacts) -> str | None:
 
 
 # ================================================================
-# NARRATE / REPHRASE HELPERS — all routed through convo_call
+# RESULT NARRATOR — speaks the browser outcome to the user
 # ================================================================
 def narrate_result(result_text: str, convo_history: list):
     convo_history.append({
@@ -684,7 +802,7 @@ def narrate_result(result_text: str, convo_history: list):
     if not message:
         convo_history.append({
             "role": "user",
-            "content": "Please summarise the outcome for the user in a friendly way."
+            "content": "Please summarise the outcome for the user in one friendly sentence."
         })
         action = convo_call(convo_history)
         message = action.get("message", "")
@@ -692,12 +810,10 @@ def narrate_result(result_text: str, convo_history: list):
     speak(message)
 
 
+# ================================================================
+# REPHRASE HELPER — turns a raw browser question into natural speech
+# ================================================================
 def rephrase_question(raw_question: str, convo_history: list) -> str:
-    """
-    Asks ConvoAgent to rephrase a browser field request into a natural
-    spoken question, appends both sides to history, speaks it, and
-    returns the spoken message.  The CALLER must NOT call speak() again.
-    """
     convo_history.append({
         "role": "user",
         "content": (
@@ -715,23 +831,8 @@ def rephrase_question(raw_question: str, convo_history: list) -> str:
         action2 = convo_call(convo_history)
         rephrased = action2.get("message", raw_question)
     convo_history.append({"role": "assistant", "content": rephrased})
-    speak(rephrased)   # ONE speak() call — right here, never in the caller
+    speak(rephrased)
     return rephrased
-
-
-def convo_acknowledge(trigger: str, convo_history: list) -> str:
-    """
-    Ask ConvoAgent to generate a spoken line for any system event
-    (browser starting, answer received, pause, resume, etc.).
-    Returns the spoken message.
-    """
-    convo_history.append({"role": "user", "content": trigger})
-    action = convo_call(convo_history)
-    message = action.get("message", "")
-    if message:
-        convo_history.append({"role": "assistant", "content": message})
-        speak(message)
-    return message
 
 
 # ================================================================
@@ -740,18 +841,13 @@ def convo_acknowledge(trigger: str, convo_history: list) -> str:
 def handle_request(initial_utterance: str) -> bool:
     convo_history: list = [{"role": "user", "content": initial_utterance}]
 
-    # Phase 1 — Clarify intent
     confirmed_task = conversation_loop(convo_history)
     if not confirmed_task:
         return False
 
-    # Extract facts collected during conversation
     facts = KnownFacts()
-    extract_facts_from_history(convo_history, facts)
-    if facts.all_known():
-        print(f"[KnownFacts] Entering browser phase with:\n{facts.summary()}")
+    extract_facts_async(convo_history, facts)
 
-    # Phase 2 — Browser execution
     browser      = Browser()
     browser_task = build_browser_task(confirmed_task, facts)
     controller   = BrowserAgentController(browser_task, browser, convo_history)
@@ -760,51 +856,33 @@ def handle_request(initial_utterance: str) -> bool:
     input_q      = controller.input_request_queue()
     is_paused    = False
 
-    # ConvoAgent announces that work is starting
-    convo_acknowledge(
-        "The browser automation has started working on the user's request. "
-        "Please tell the user warmly that you are on it and will let them know if you need anything.",
-        convo_history,
-    )
+    quick_ack("start")
 
     while True:
-        # Check if agent finished
+        # ── Priority 1: browser finished ────────────────────────────
         try:
-            status, payload = done_q.get(timeout=0.3)
+            status, payload = done_q.get(timeout=0.5)
             narrate_result(payload, convo_history)
             break
         except queue.Empty:
             pass
 
-        # Check if agent needs user input
+        # ── Priority 2: browser needs user input ────────────────────
         try:
             raw_q = input_q.get_nowait()
 
-            # Try to answer from already-known facts
             cached_answer = resolve_question(raw_q, facts)
             if cached_answer is not None:
-                convo_acknowledge(
-                    f"The browser asked for '{raw_q}' but we already have this information. "
-                    f"Tell the user briefly that you already have that on file and are using it.",
-                    convo_history,
-                )
+                quick_ack("answer")
                 controller.provide_answer(raw_q, cached_answer)
                 is_paused = False
                 continue
 
-            # Not known — rephrase_question speaks the question internally via ConvoAgent
             rephrase_question(raw_q, convo_history)
-
             answer = listen_for_answer()
+            quick_ack("answer")
 
-            # ConvoAgent acknowledges the answer
-            convo_acknowledge(
-                f"The user just answered '{raw_q}' with: '{answer}'. "
-                f"Acknowledge their answer warmly and briefly before continuing.",
-                convo_history,
-            )
-
-            extract_facts_from_history(
+            extract_facts_async(
                 convo_history + [{"role": "user", "content": answer}],
                 facts,
             )
@@ -816,7 +894,7 @@ def handle_request(initial_utterance: str) -> bool:
         except queue.Empty:
             pass
 
-        # Check for voice commands
+        # ── Priority 3: voice commands while browser runs ────────────
         try:
             utterance = voice_q.get_nowait()
             cmd = classify_command(utterance)
@@ -824,32 +902,19 @@ def handle_request(initial_utterance: str) -> bool:
             if cmd == "pause":
                 controller.pause()
                 is_paused = True
-                convo_acknowledge(
-                    "The user said pause. Please acknowledge the pause and tell them to say resume when ready.",
-                    convo_history,
-                )
+                quick_ack("pause")
 
             elif cmd == "resume":
                 if is_paused:
                     controller.resume()
                     is_paused = False
-                    convo_acknowledge(
-                        "The user said resume. Please acknowledge that you are resuming the task.",
-                        convo_history,
-                    )
+                    quick_ack("resume")
                 else:
-                    convo_acknowledge(
-                        "The user said resume but the task was not paused. "
-                        "Gently let them know it is already running.",
-                        convo_history,
-                    )
+                    speak("The task is already running.")
 
             elif cmd == "stop":
                 controller.stop()
-                convo_acknowledge(
-                    "The user asked to stop the task. Please confirm it has been stopped.",
-                    convo_history,
-                )
+                quick_ack("stop")
                 break
 
             elif cmd == "exit":
@@ -858,7 +923,6 @@ def handle_request(initial_utterance: str) -> bool:
                 return True
 
             else:
-                # Unrecognised utterance — let ConvoAgent respond to it directly
                 convo_history.append({"role": "user", "content": utterance})
                 action = convo_call(convo_history)
                 response_msg = action.get("message", "")
@@ -869,8 +933,6 @@ def handle_request(initial_utterance: str) -> bool:
         except queue.Empty:
             pass
 
-        time.sleep(0.3)
-
     agent_thread.join(timeout=5)
     return False
 
@@ -879,11 +941,9 @@ def handle_request(initial_utterance: str) -> bool:
 # MAIN ENTRY POINT
 # ================================================================
 def main():
-    # Startup greeting — fully generated by ConvoAgent
     startup_history: list = []
     convo_acknowledge(
-        "You are starting up. Please greet the user warmly, introduce yourself as their "
-        "Irembo assistant, and let them know they can say pause, resume, stop, or exit at any time.",
+        "Greet user. Two sentences max: who you are and that they can say pause, resume, stop, or exit.",
         startup_history,
     )
     time.sleep(0.1)
@@ -892,30 +952,20 @@ def main():
         set_listening(True)
 
         try:
-            command = voice_q.get(timeout=60)
+            command = voice_q.get(timeout=120)
         except queue.Empty:
             continue
 
         set_listening(False)
 
         if classify_command(command) == "exit":
-            farewell_history: list = [
-                {"role": "user", "content": "The user said goodbye and is exiting."}
-            ]
-            convo_acknowledge(
-                "The user is leaving. Please say a warm goodbye.",
-                farewell_history,
-            )
+            farewell_history: list = [{"role": "user", "content": "User exiting."}]
+            convo_acknowledge("Say goodbye. One sentence only.", farewell_history)
             break
 
         if handle_request(command):
-            farewell_history: list = [
-                {"role": "user", "content": "The user has finished and is exiting."}
-            ]
-            convo_acknowledge(
-                "The session is ending. Please say a warm goodbye.",
-                farewell_history,
-            )
+            farewell_history: list = [{"role": "user", "content": "Session ending."}]
+            convo_acknowledge("Say goodbye. One sentence only.", farewell_history)
             break
 
 

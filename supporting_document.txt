@@ -1,17 +1,47 @@
+IREMBO GOVERNMENT SERVICES — REQUIRED FIELDS REFERENCE
+============================================================
 
-For each service, You will be requested to login; 
+1. Birth services (birth certificate and birth record)
+on clicking on birth services,  you can find 2 options and choose the one you want to apply for. Those fields are 
+birth certificate and birth record. 
 
-if the user choose to login as guest, he will be required to provide his national ID number and phone number and user will need to fill in OTP sent to 
-the number provided later.
-if the user choose to login using his account, he will be required to provide his email or phone number and password.
+1.1 BIRTH CERTIFICATE
+ on clicking on birth certificate, you will be asked whether it is for yourself or for your child
+on chosing yourself, you will then asked to provide the processing details which is the district and sector for processing office and 
+the details for the request. please know that the only available the reason for request the user can choose from are:
+Government services, Bank, insurance, Embassy documents, Education, work and others on clicking others, the user
+will be required to specify the reason for the request, then the next will be check the box to confirm 
+whether the provided information is true. It will then take you to the payment page where you will need to pay by clicking on pay.
 
-1. birth services on irembo platform
-these are made up of 2 services: birth record and birth certificate.
- The first one cost 1500 and second one costs 500. to apply for birth certificate you must clarify whether you applying for 
-yourself or whether it is for yourself. then you will need to provide the details for processing office (District and sectorjali) and reason for the request: there are only 6 reasons you are supposed to choose from
--government services, bank,insurance, embassy documents,education and work. if the user provided the phone number use it later for sending him the notification about the application if he provided the email use the email
-if you are applying for your kid you will need to provide child id. 
 
-birth record on irembo platform
-applying for birth record is 1500 rwf, you will need to specify whether you are apply for yourself  or if it is for you kid. you need to provide details such as processing office (District and sector )
-and the reason for making the application. 
+on other hand if the birth certificate is for you child instead, you will need to provide the child id
+
+1.2 BIRTH RECORD.
+on clicking on birth record and on apply, you will be requested whether the applicatios is for yourself or is for your child. if you are applying for youself, you will be asked to provide Applicant's details whereby the user
+will be asked to select the identification document type and provide the identification document number.
+then parent's details (father) will be asked, [INformrion on the page: if the parent is deceased, their last place of 
+residence can be declared]
+otherwise you will need to provided identification type , identification number, to answer whether the parent lives in rwanda(yes or no)
+then district and sector where he lives the information will also be recorded for the second parent(mother) 
+then you will provide the witness details knowing that  the witness should be a person aged 18 years and above a
+and can serve as a witness to the birth record, as long he/she consents to serve as a witness. parents of the applicatn can not present
+themselves as witnesses. the witness information to be collected are identification document type and its number, phone number
+these information should be recorded for 2 witnesses.
+then declarant details will be filled again being the identificatio document type, idenfication document number and phone number
+then next will be to provide the processsing details being processing office district and sector and then the reason for request later you will need 
+to check whether the provided information  is true and then proceed with the payment. 
+
+if you are applying for your child, you will need to provided child identification document type whether is child ID or NN (National identification number ) and then enter the number
+and parent's details will be displayed. and then you will need to provide the procesing details, the district, sector and the reason for application. 
+
+
+2. Certificate of being single
+on clicking on the certificate of being single, the information are displayed that the processing time is 1 day
+price is rwf 500, 
+and you will be required to click on apply, then the user will be asked the details of the processing office (district, sector and the reason of request)
+and then next will be confirming wether the provided information is true and then proceed to payment.
+
+3. Certificate of being Alive
+you will be asked to identify whether you are applying for yourself or for your child, if 
+it is for yourself on clicking apply you will requested to provide the processing details (district, sector and the reason for request) and then confirm whether the provided information is true and then proceed to payment.
+if you are applying for your child, you will need to provide the processing details (district, sector and the reason for request) and the child id. 

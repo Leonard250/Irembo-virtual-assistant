@@ -1,0 +1,1198 @@
+{
+  "retrievers": [
+    {
+      "name": "BM25",
+      "precision_at_3": 0.3889,
+      "recall_at_3": 0.5625,
+      "mrr": 0.6528,
+      "avg_latency_ms": 0.14,
+      "composite_score": 0.5201,
+      "per_query": [
+        {
+          "query": "I want to apply for a birth certificate",
+          "retrieved": [
+            0,
+            5,
+            2
+          ],
+          "relevant": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "precision@3": 0.667,
+          "recall@3": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "query": "How much does a birth certificate cost?",
+          "retrieved": [
+            0,
+            1,
+            2
+          ],
+          "relevant": [
+            3,
+            4
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "I need a new national ID card",
+          "retrieved": [
+            5,
+            0,
+            10
+          ],
+          "relevant": [
+            8,
+            5,
+            6,
+            7
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.25,
+          "mrr": 1.0
+        },
+        {
+          "query": "My NID was stolen, how do I replace it?",
+          "retrieved": [
+            25,
+            16,
+            27
+          ],
+          "relevant": [
+            8,
+            7
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "I want to renew my driving licence",
+          "retrieved": [
+            12,
+            11,
+            9
+          ],
+          "relevant": [
+            11,
+            12
+          ],
+          "precision@3": 0.667,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I get a marriage certificate?",
+          "retrieved": [
+            13,
+            14,
+            15
+          ],
+          "relevant": [
+            13,
+            14,
+            15
+          ],
+          "precision@3": 1.0,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "I forgot my Irembo password",
+          "retrieved": [
+            18,
+            29,
+            17
+          ],
+          "relevant": [
+            18
+          ],
+          "precision@3": 0.333,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I pay on Irembo?",
+          "retrieved": [
+            25,
+            27,
+            12
+          ],
+          "relevant": [
+            19
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "My OTP expired what do I do",
+          "retrieved": [
+            25,
+            29,
+            18
+          ],
+          "relevant": [
+            29,
+            30
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "query": "I need a visa to visit Rwanda",
+          "retrieved": [
+            25,
+            24,
+            27
+          ],
+          "relevant": [
+            24,
+            25
+          ],
+          "precision@3": 0.667,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I register my business in Rwanda?",
+          "retrieved": [
+            17,
+            25,
+            27
+          ],
+          "relevant": [
+            27,
+            28
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.5,
+          "mrr": 0.333
+        },
+        {
+          "query": "What is the Irembo support number?",
+          "retrieved": [
+            21,
+            30,
+            17
+          ],
+          "relevant": [
+            21
+          ],
+          "precision@3": 0.333,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Semantic (TF-IDF cosine)",
+      "precision_at_3": 0.3889,
+      "recall_at_3": 0.5625,
+      "mrr": 0.6528,
+      "avg_latency_ms": 1.12,
+      "composite_score": 0.5201,
+      "per_query": [
+        {
+          "query": "I want to apply for a birth certificate",
+          "retrieved": [
+            0,
+            5,
+            2
+          ],
+          "relevant": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "precision@3": 0.667,
+          "recall@3": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "query": "How much does a birth certificate cost?",
+          "retrieved": [
+            0,
+            1,
+            2
+          ],
+          "relevant": [
+            3,
+            4
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "I need a new national ID card",
+          "retrieved": [
+            5,
+            0,
+            26
+          ],
+          "relevant": [
+            8,
+            5,
+            6,
+            7
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.25,
+          "mrr": 1.0
+        },
+        {
+          "query": "My NID was stolen, how do I replace it?",
+          "retrieved": [
+            25,
+            16,
+            28
+          ],
+          "relevant": [
+            8,
+            7
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "I want to renew my driving licence",
+          "retrieved": [
+            12,
+            11,
+            9
+          ],
+          "relevant": [
+            11,
+            12
+          ],
+          "precision@3": 0.667,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I get a marriage certificate?",
+          "retrieved": [
+            13,
+            14,
+            15
+          ],
+          "relevant": [
+            13,
+            14,
+            15
+          ],
+          "precision@3": 1.0,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "I forgot my Irembo password",
+          "retrieved": [
+            18,
+            29,
+            17
+          ],
+          "relevant": [
+            18
+          ],
+          "precision@3": 0.333,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I pay on Irembo?",
+          "retrieved": [
+            25,
+            12,
+            9
+          ],
+          "relevant": [
+            19
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "My OTP expired what do I do",
+          "retrieved": [
+            25,
+            29,
+            18
+          ],
+          "relevant": [
+            29,
+            30
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "query": "I need a visa to visit Rwanda",
+          "retrieved": [
+            25,
+            24,
+            0
+          ],
+          "relevant": [
+            24,
+            25
+          ],
+          "precision@3": 0.667,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I register my business in Rwanda?",
+          "retrieved": [
+            17,
+            25,
+            28
+          ],
+          "relevant": [
+            27,
+            28
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.5,
+          "mrr": 0.333
+        },
+        {
+          "query": "What is the Irembo support number?",
+          "retrieved": [
+            21,
+            30,
+            10
+          ],
+          "relevant": [
+            21
+          ],
+          "precision@3": 0.333,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Hybrid BM25+Semantic (RRF)",
+      "precision_at_3": 0.3889,
+      "recall_at_3": 0.5625,
+      "mrr": 0.6528,
+      "avg_latency_ms": 1.04,
+      "composite_score": 0.5201,
+      "per_query": [
+        {
+          "query": "I want to apply for a birth certificate",
+          "retrieved": [
+            0,
+            5,
+            2
+          ],
+          "relevant": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "precision@3": 0.667,
+          "recall@3": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "query": "How much does a birth certificate cost?",
+          "retrieved": [
+            0,
+            1,
+            2
+          ],
+          "relevant": [
+            3,
+            4
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "I need a new national ID card",
+          "retrieved": [
+            5,
+            0,
+            10
+          ],
+          "relevant": [
+            8,
+            5,
+            6,
+            7
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.25,
+          "mrr": 1.0
+        },
+        {
+          "query": "My NID was stolen, how do I replace it?",
+          "retrieved": [
+            25,
+            16,
+            27
+          ],
+          "relevant": [
+            8,
+            7
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "I want to renew my driving licence",
+          "retrieved": [
+            12,
+            11,
+            9
+          ],
+          "relevant": [
+            11,
+            12
+          ],
+          "precision@3": 0.667,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I get a marriage certificate?",
+          "retrieved": [
+            13,
+            14,
+            15
+          ],
+          "relevant": [
+            13,
+            14,
+            15
+          ],
+          "precision@3": 1.0,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "I forgot my Irembo password",
+          "retrieved": [
+            18,
+            29,
+            17
+          ],
+          "relevant": [
+            18
+          ],
+          "precision@3": 0.333,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I pay on Irembo?",
+          "retrieved": [
+            25,
+            12,
+            27
+          ],
+          "relevant": [
+            19
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "My OTP expired what do I do",
+          "retrieved": [
+            25,
+            29,
+            18
+          ],
+          "relevant": [
+            29,
+            30
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "query": "I need a visa to visit Rwanda",
+          "retrieved": [
+            25,
+            24,
+            0
+          ],
+          "relevant": [
+            24,
+            25
+          ],
+          "precision@3": 0.667,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I register my business in Rwanda?",
+          "retrieved": [
+            17,
+            25,
+            27
+          ],
+          "relevant": [
+            27,
+            28
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.5,
+          "mrr": 0.333
+        },
+        {
+          "query": "What is the Irembo support number?",
+          "retrieved": [
+            21,
+            30,
+            17
+          ],
+          "relevant": [
+            21
+          ],
+          "precision@3": 0.333,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Keyword (TF-IDF count)",
+      "precision_at_3": 0.3611,
+      "recall_at_3": 0.5347,
+      "mrr": 0.5694,
+      "avg_latency_ms": 0.51,
+      "composite_score": 0.4757,
+      "per_query": [
+        {
+          "query": "I want to apply for a birth certificate",
+          "retrieved": [
+            0,
+            9,
+            2
+          ],
+          "relevant": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "precision@3": 0.667,
+          "recall@3": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "query": "How much does a birth certificate cost?",
+          "retrieved": [
+            9,
+            0,
+            1
+          ],
+          "relevant": [
+            3,
+            4
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "I need a new national ID card",
+          "retrieved": [
+            9,
+            26,
+            6
+          ],
+          "relevant": [
+            8,
+            5,
+            6,
+            7
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.25,
+          "mrr": 0.333
+        },
+        {
+          "query": "My NID was stolen, how do I replace it?",
+          "retrieved": [
+            25,
+            16,
+            27
+          ],
+          "relevant": [
+            8,
+            7
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "I want to renew my driving licence",
+          "retrieved": [
+            12,
+            11,
+            30
+          ],
+          "relevant": [
+            11,
+            12
+          ],
+          "precision@3": 0.667,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I get a marriage certificate?",
+          "retrieved": [
+            9,
+            13,
+            15
+          ],
+          "relevant": [
+            13,
+            14,
+            15
+          ],
+          "precision@3": 0.667,
+          "recall@3": 0.667,
+          "mrr": 0.5
+        },
+        {
+          "query": "I forgot my Irembo password",
+          "retrieved": [
+            18,
+            27,
+            29
+          ],
+          "relevant": [
+            18
+          ],
+          "precision@3": 0.333,
+          "recall@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I pay on Irembo?",
+          "retrieved": [
+            12,
+            23,
+            27
+          ],
+          "relevant": [
+            19
+          ],
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "query": "My OTP expired what do I do",
+          "retrieved": [
+            29,
+            25,
+            18
+          ],
+          "relevant": [
+            29,
+            30
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "query": "I need a visa to visit Rwanda",
+          "retrieved": [
+            25,
+            9,
+            0
+          ],
+          "relevant": [
+            24,
+            25
+          ],
+          "precision@3": 0.333,
+          "recall@3": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "query": "How do I register my business in Rwanda?",
+          "retrieved": [
+            25,
+            27,
+            28
+          ],
+          "relevant": [
+            27,
+            28
+          ],
+          "precision@3": 0.667,
+          "recall@3": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "query": "What is the Irembo support number?",
+          "retrieved": [
+            10,
+            21,
+            30
+          ],
+          "relevant": [
+            21
+          ],
+          "precision@3": 0.333,
+          "recall@3": 1.0,
+          "mrr": 0.5
+        }
+      ]
+    }
+  ],
+  "generators": [
+    {
+      "name": "Offline-Stub (rag_basic)",
+      "json_compliance": 1.0,
+      "action_accuracy": 0.75,
+      "keyword_relevance": 0.3,
+      "avg_word_count": 20.25,
+      "avg_latency_ms": 0.0,
+      "composite_score": 0.6888,
+      "per_query": [
+        {
+          "query": "I want to apply for a birth certificate",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: To apply for a birth certificate on Irembo, go to irembo. What is your NID?",
+          "kw_relevance": 0.6,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How much does a birth certificate cost?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: To apply for a birth certificate on Irembo, go to irembo. What is your NID?",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need a new national ID card",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: To apply for a National ID (NID) on Irembo, navigate to the Identity Documents s. What i",
+          "kw_relevance": 0.6,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "My NID was stolen, how do I replace it?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: East African Community (EAC) citizens (Kenya, Uganda, Tanzania, Burundi, South S. What i",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I want to renew my driving licence",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: A driving licence takes 15-20 working days to process after successful submissio. What i",
+          "kw_relevance": 0.2,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I get a marriage certificate?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Marriage certificates on Irembo are issued under Civil Status > Marriage Certifi. What i",
+          "kw_relevance": 0.4,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I forgot my Irembo password",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: If you forget your Irembo password, click 'Forgot Password' on the login page an. What i",
+          "kw_relevance": 0.4,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I pay on Irembo?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: East African Community (EAC) citizens (Kenya, Uganda, Tanzania, Burundi, South S. What i",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "My OTP expired what do I do",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: East African Community (EAC) citizens (Kenya, Uganda, Tanzania, Burundi, South S. What i",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need a visa to visit Rwanda",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: East African Community (EAC) citizens (Kenya, Uganda, Tanzania, Burundi, South S. What i",
+          "kw_relevance": 0.2,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I register my business in Rwanda?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: To log in to Irembo, enter your registered phone number and password on the logi. What i",
+          "kw_relevance": 0.2,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the Irembo support number?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: The Irembo support hotline is 3535, available Monday to Friday 7am\u20139pm and Satur. What i",
+          "kw_relevance": 1.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Offline-Stub (baseline)",
+      "json_compliance": 1.0,
+      "action_accuracy": 0.75,
+      "keyword_relevance": 0.2167,
+      "avg_word_count": 16,
+      "avg_latency_ms": 0.0,
+      "composite_score": 0.685,
+      "per_query": [
+        {
+          "query": "I want to apply for a birth certificate",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: I want to apply for a birth certificate?",
+          "kw_relevance": 0.2,
+          "word_count": 17,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How much does a birth certificate cost?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: How much does a birth certificate cost??",
+          "kw_relevance": 0.0,
+          "word_count": 16,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need a new national ID card",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: I need a new national ID card?",
+          "kw_relevance": 0.2,
+          "word_count": 16,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "My NID was stolen, how do I replace it?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: My NID was stolen, how do I replace it??",
+          "kw_relevance": 0.25,
+          "word_count": 18,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I want to renew my driving licence",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: I want to renew my driving licence?",
+          "kw_relevance": 0.2,
+          "word_count": 16,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I get a marriage certificate?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: How do I get a marriage certificate??",
+          "kw_relevance": 0.2,
+          "word_count": 16,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I forgot my Irembo password",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: I forgot my Irembo password?",
+          "kw_relevance": 0.4,
+          "word_count": 14,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I pay on Irembo?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: How do I pay on Irembo??",
+          "kw_relevance": 0.0,
+          "word_count": 15,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "My OTP expired what do I do",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: My OTP expired what do I do?",
+          "kw_relevance": 0.5,
+          "word_count": 16,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need a visa to visit Rwanda",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: I need a visa to visit Rwanda?",
+          "kw_relevance": 0.2,
+          "word_count": 16,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I register my business in Rwanda?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: How do I register my business in Rwanda??",
+          "kw_relevance": 0.2,
+          "word_count": 17,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the Irembo support number?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: What is the Irembo support number??",
+          "kw_relevance": 0.25,
+          "word_count": 15,
+          "latency_ms": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Offline-Stub (rag_guided)",
+      "json_compliance": 1.0,
+      "action_accuracy": 0.75,
+      "keyword_relevance": 0.0542,
+      "avg_word_count": 11,
+      "avg_latency_ms": 0.02,
+      "composite_score": 0.6613,
+      "per_query": [
+        {
+          "query": "I want to apply for a birth certificate",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.2,
+          "word_count": 11,
+          "latency_ms": 0.2
+        },
+        {
+          "query": "How much does a birth certificate cost?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.25,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need a new national ID card",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.2,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "My NID was stolen, how do I replace it?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I want to renew my driving licence",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I get a marriage certificate?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I forgot my Irembo password",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I pay on Irembo?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "My OTP expired what do I do",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need a visa to visit Rwanda",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I register my business in Rwanda?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the Irembo support number?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        }
+      ]
+    }
+  ],
+  "combinations_ranked": [
+    {
+      "retriever": "BM25",
+      "generator": "Offline-Stub (rag_basic)",
+      "combined_score": 0.6044
+    },
+    {
+      "retriever": "Semantic (TF-IDF cosine)",
+      "generator": "Offline-Stub (rag_basic)",
+      "combined_score": 0.6044
+    },
+    {
+      "retriever": "Hybrid BM25+Semantic (RRF)",
+      "generator": "Offline-Stub (rag_basic)",
+      "combined_score": 0.6044
+    },
+    {
+      "retriever": "BM25",
+      "generator": "Offline-Stub (baseline)",
+      "combined_score": 0.6026
+    },
+    {
+      "retriever": "Semantic (TF-IDF cosine)",
+      "generator": "Offline-Stub (baseline)",
+      "combined_score": 0.6026
+    },
+    {
+      "retriever": "Hybrid BM25+Semantic (RRF)",
+      "generator": "Offline-Stub (baseline)",
+      "combined_score": 0.6026
+    },
+    {
+      "retriever": "BM25",
+      "generator": "Offline-Stub (rag_guided)",
+      "combined_score": 0.5907
+    },
+    {
+      "retriever": "Semantic (TF-IDF cosine)",
+      "generator": "Offline-Stub (rag_guided)",
+      "combined_score": 0.5907
+    },
+    {
+      "retriever": "Hybrid BM25+Semantic (RRF)",
+      "generator": "Offline-Stub (rag_guided)",
+      "combined_score": 0.5907
+    },
+    {
+      "retriever": "Keyword (TF-IDF count)",
+      "generator": "Offline-Stub (rag_basic)",
+      "combined_score": 0.5822
+    },
+    {
+      "retriever": "Keyword (TF-IDF count)",
+      "generator": "Offline-Stub (baseline)",
+      "combined_score": 0.5803
+    },
+    {
+      "retriever": "Keyword (TF-IDF count)",
+      "generator": "Offline-Stub (rag_guided)",
+      "combined_score": 0.5685
+    }
+  ],
+  "recommendation": {
+    "retriever": "BM25",
+    "generator": "Offline-Stub (rag_basic)",
+    "combined_score": 0.6044
+  }
+}

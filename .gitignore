@@ -1,0 +1,9 @@
+"irembo-venv/"
+".venv/"
+"*/.venv/"
+irembo-venv/ 
+.venv/ 
+*/.venv/ 
+__pycache__/ 
+*.pyc 
+.env 
