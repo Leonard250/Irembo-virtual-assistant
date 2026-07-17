@@ -2,9 +2,9 @@
 Irembo Voice Assistant — Optimised Build
 =========================================
 STT : gpt-4o-transcribe       via CMU AI Gateway  POST /v1/audio/transcriptions
-TTS : pyttsx3                 (local, original per-call pattern)
+TTS : Piper                   (local, PERSISTENT voice + output stream — see LATENCY FIXES)
 LLM : claude-sonnet           via CMU AI Gateway  (Anthropic SDK)
-Browser: browser-use / ChatGoogleGenerativeAI (Gemini 2.5 Flash via CMU Gateway)
+Browser: browser-use / ChatAnthropic (same CMU Gateway + MODEL)
 
 Reliability fixes
 -----------------
@@ -14,11 +14,35 @@ Reliability fixes
 - conversation_loop / convo_acknowledge: fallback speech on empty/missing message
 - All LLM call-sites wrapped so a single bad response cannot silence the assistant
 
-FIX (2025): LLMWrapper added to bypass Pydantic v2 setattr restriction.
-  browser-use's TokenCostService does setattr(llm, 'ainvoke', ...) which Pydantic v2
-  blocks with: ValueError: "PatchedChatGoogleGenerativeAI" object has no field "ainvoke"
-  LLMWrapper is a plain Python object that delegates everything to the real LLM but
-  allows arbitrary attribute assignment, so browser-use can patch it freely.
+LATENCY FIXES (this build)
+---------------------------
+1. TTS: Piper's voice model AND its output audio stream are now created
+   ONCE at startup and reused for every speak() call, instead of
+   re-initialising anything per utterance. Piper synthesizes in streaming
+   PCM chunks, so speak() writes each chunk straight into the already-open
+   sounddevice.OutputStream as it's produced — no per-call driver/device
+   open overhead, and audio starts playing before the whole sentence has
+   finished synthesizing. If the voice/stream ever ends up in a bad state,
+   speak() rebuilds both once and retries.
+2. The microphone InputStream is now opened ONCE in _voice_worker and kept
+   open for the life of the process, instead of being opened/closed on every
+   recording attempt inside _record_until_silence. Device open/close also
+   costs on the order of 100-300 ms, and it was happening at the exact
+   moment we wanted to start listening. While muted, we just drain frames
+   from the already-open stream instead of tearing it down.
+3. POST_TTS_MUTE_S is still here to avoid picking up speaker ring-out on
+   open speakers. If you're on headphones you can safely lower this
+   (e.g. to 0.05-0.1) since there's no acoustic leakage into the mic.
+
+PIPER SETUP (one-time)
+-----------------------
+pip install piper-tts --break-system-packages
+Download a voice model (example: English US, "amy", medium quality):
+  mkdir voices
+  curl -L -o voices/en_US-amy-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/en_US-amy-medium.onnx
+  curl -L -o voices/en_US-amy-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/en_US-amy-medium.onnx.json
+Set PIPER_MODEL_PATH env var, or edit TTS_MODEL_PATH below, if you use a
+different voice or filename.
 """
 
 import os
@@ -32,24 +56,21 @@ import io
 import math
 import wave
 
-import pyttsx3
+from piper import PiperVoice
 import webrtcvad
 import sounddevice as sd
 import numpy as np
 import requests
 from anthropic import Anthropic, APITimeoutError, APIConnectionError, APIStatusError
 from dotenv import load_dotenv
-from browser_use import Agent, Browser
-from langchain_google_genai import ChatGoogleGenerativeAI
-import google.generativeai as genai
+from browser_use import Agent, Browser, ChatAnthropic
 
 load_dotenv()
 
 LLM_API_KEY   = os.getenv("LLM_API_KEY")
 LLM_BASE_URL  = "https://ai-gateway.andrew.cmu.edu"
-MODEL         = "gpt-5.4-pro"
-FAST_MODEL    = "gpt-5.4-pro"
-BROWSER_MODEL = "gemini-2.5-flash"
+MODEL         = "gpt-5.4-mini"   # used for both convo LLM and browser LLM
+FAST_MODEL    = "gemini-2.5-flash"    # lightweight extraction / resolution calls
 
 # ── STT endpoint (CMU gateway) ───────────────────────────────────
 STT_URL      = f"{LLM_BASE_URL}/v1/audio/transcriptions"
@@ -64,11 +85,13 @@ LLM_RETRY_BASE  = 1.5         # exponential back-off base (1.5 s, 3 s, …)
 # ── listen_for_answer safety net ─────────────────────────────────
 ANSWER_TIMEOUT_S = 60         # give up waiting for voice after this many seconds
 
+# ── Audio stream config (shared by TTS-gate + mic worker) ────────
+SAMPLE_RATE = 16000
+FRAME_MS    = 20
+FRAME_SIZE  = int(SAMPLE_RATE * FRAME_MS / 1000)
 
-
-
-
-
+# ── Piper TTS voice model path ────────────────────────────────────
+TTS_MODEL_PATH = os.getenv("PIPER_MODEL_PATH", "voices/en_US-amy-medium.onnx")
 
 
 # ================================================================
@@ -103,7 +126,7 @@ def _thinking_dots():
 def start_thinking():
     global _thinking_thread, _thinking_stop
     if _thinking_thread and _thinking_thread.is_alive():
-        return                                   # already running
+        return
     _thinking_stop.clear()
     _thinking_thread = threading.Thread(target=_thinking_dots, daemon=True)
     _thinking_thread.start()
@@ -123,7 +146,11 @@ LISTENING_ENABLED = True
 _listening_lock   = threading.Lock()
 
 _tts_finished_at: float = 0.0
-POST_TTS_MUTE_S: float  = 0.02
+# How long after TTS finishes before the mic re-opens.
+# 0.02 s was too short — the speaker ring-out was still being picked up.
+# 0.3 s clears the speaker decay without feeling sluggish to the user.
+# On headphones (no acoustic leakage into the mic) this can safely go lower.
+POST_TTS_MUTE_S: float  = 0.30
 
 def set_listening(enabled: bool):
     global LISTENING_ENABLED
@@ -137,29 +164,126 @@ def _mic_is_open() -> bool:
     return (time.monotonic() - _tts_finished_at) >= POST_TTS_MUTE_S
 
 
+# ── "Ready to listen" cue ─────────────────────────────────────────
+# Tracks whether the mic was open on the previous check, so we can detect
+# the closed→open transition and play a cue exactly once per transition —
+# not on every loop iteration.
+_mic_state_lock  = threading.Lock()
+_mic_was_open    = False
+
+def _mic_open_transitioned() -> bool:
+    """
+    Returns True the first time this is called after the mic goes from
+    closed to open (covers both "after speak() finishes" and the very
+    first time the mic opens at startup). Thread-safe.
+    """
+    global _mic_was_open
+    open_now = _mic_is_open()
+    with _mic_state_lock:
+        just_opened = open_now and not _mic_was_open
+        _mic_was_open = open_now
+    return just_opened
+
+def _play_ready_cue():
+    """Short, gentle chime signalling the mic is now listening."""
+    _play_beep(frequency=1200, duration=0.08, volume=0.8)
+
+
 # ================================================================
-# TTS — pyttsx3
+# TTS — Piper (PERSISTENT voice + output stream, built once and reused)
 # ================================================================
+_tts_voice  = None
+_tts_stream = None
+_tts_lock   = threading.Lock()
+_tts_call_count = 0
+# Safety net: rebuild the voice + output stream every N calls in case the
+# audio device drifts into a bad state after many calls in one process
+# (mirrors the old pyttsx3 rebuild policy). Piper/sounddevice are more
+# stable than the OS SAPI5/NSSpeechSynthesizer drivers were, so this is
+# mostly a cheap insurance policy rather than a load-bearing fix.
+_TTS_REBUILD_EVERY = 20
+
+
+def _build_tts_voice() -> PiperVoice:
+    return PiperVoice.load(TTS_MODEL_PATH)
+
+
+def _build_tts_stream(voice: PiperVoice) -> sd.OutputStream:
+    stream = sd.OutputStream(
+        samplerate=voice.config.sample_rate,
+        channels=1,
+        dtype="int16",
+    )
+    stream.start()
+    return stream
+
+
+def _get_tts_voice() -> PiperVoice:
+    global _tts_voice
+    if _tts_voice is None:
+        _tts_voice = _build_tts_voice()
+    return _tts_voice
+
+
+def _get_tts_stream() -> sd.OutputStream:
+    global _tts_stream
+    if _tts_stream is None:
+        _tts_stream = _build_tts_stream(_get_tts_voice())
+    return _tts_stream
+
+
 def speak(text: str):
-    global _tts_finished_at
+    """
+    Speak text using a persistent Piper voice + persistent audio output
+    stream. Both are created once (on first call) and reused thereafter,
+    removing per-utterance model-load and device-open overhead. Piper
+    streams PCM chunks as it synthesizes, and each chunk is written
+    straight to the open stream, so playback can start before the full
+    sentence has finished generating. If the voice/stream ever ends up in
+    a bad state, we rebuild both once and retry before giving up.
+    """
+    global _tts_finished_at, _tts_voice, _tts_stream, _tts_call_count
     if not text:
         return
     print(f"\n🤖 {text}")
     set_listening(False)
     try:
-        engine = pyttsx3.init()
-        engine.setProperty("rate", 180)
-        voices = engine.getProperty("voices")
-        if voices and len(voices) > 1:
-            engine.setProperty("voice", voices[2].id)
-        engine.say(text)
-        engine.runAndWait()
-        del engine
+        with _tts_lock:
+            _tts_call_count += 1
+            if _tts_call_count % _TTS_REBUILD_EVERY == 0:
+                print("[TTS] Periodic engine rebuild (safety net)")
+                try:
+                    if _tts_stream is not None:
+                        _tts_stream.stop()
+                        _tts_stream.close()
+                except Exception:
+                    pass
+                _tts_voice  = None
+                _tts_stream = None
+
+            voice  = _get_tts_voice()
+            stream = _get_tts_stream()
+            try:
+                for audio_chunk in voice.synthesize(text):
+                    pcm = np.frombuffer(audio_chunk.audio_int16_bytes, dtype=np.int16)
+                    stream.write(pcm)
+            except Exception as e:
+                print(f"[TTS error] {e} — rebuilding voice/stream and retrying once")
+                try:
+                    stream.stop()
+                    stream.close()
+                except Exception:
+                    pass
+                _tts_voice  = _build_tts_voice()
+                _tts_stream = _build_tts_stream(_tts_voice)
+                for audio_chunk in _tts_voice.synthesize(text):
+                    pcm = np.frombuffer(audio_chunk.audio_int16_bytes, dtype=np.int16)
+                    _tts_stream.write(pcm)
+
     except Exception as e:
         print(f"[TTS error] {e}")
     finally:
         _tts_finished_at = time.monotonic()
-        time.sleep(0.3)
         set_listening(True)
 
 
@@ -185,54 +309,56 @@ def quick_ack(key: str = "generic"):
 _vad    = webrtcvad.Vad(2)
 voice_q: queue.Queue = queue.Queue()
 
-WHISPER_PROMPT = (
-    "Irembo, national ID, NID, OTP, one-time password, Rwanda, Kigali, Kimironko, Bumbogo, "
-    "Gasabo, Kicukiro, Nyarugenge, birth certificate, application, "
-    "driving licence, marriage certificate, apply, resume, pause, stop, exit, "
-    "Jali, Gatsata, Zindiro, reference number, phone number, citizen"
-)
+# FIX: WHISPER_PROMPT removed entirely. A keyword list passed as the Whisper prompt
+# causes the model to hallucinate those exact words when audio is quiet or ambiguous.
+# The prompt field is for style hints only (punctuation, casing) — not vocabulary.
 
 _HALLUCINATIONS = {
     "", ".", "thank you.", "thanks for watching.", "you", "you.",
     "thank you", "thanks", "bye", "bye.", "okay.", "okay",
     "subscribe.", "please subscribe.", "...", ". . .", "subtitles by",
-    "number", "registration number",
     "you.", "hmm.", "hmm", "hm.", "hm", "uh.", "uh", "um.", "um",
     "ah.", "ah", "[noise]", "[music]", "[applause]", "(music)",
 }
 
 
-def _record_until_silence(samplerate=16000, frame_ms=30, silence_ms=1500):
+def _record_until_silence(stream: sd.InputStream,
+                           samplerate=SAMPLE_RATE,
+                           frame_ms=FRAME_MS):
+    """
+    Reads from an ALREADY-OPEN InputStream (passed in) until a full
+    utterance has been captured, using VAD + a short lookback ring buffer
+    to catch the very start of speech.
+    """
     frame_size = int(samplerate * frame_ms / 1000)
 
-    LOOKBACK_MS = 500
+    # Shorter lookback = less pre-roll buffered before speech is confirmed
+    LOOKBACK_MS = 300
     ring   = collections.deque(maxlen=int(LOOKBACK_MS / frame_ms))
     frames = []
     active = False
-    MIN_RMS = 150
+    MIN_RMS = 50
 
     print("🎤 Listening...")
-    with sd.InputStream(samplerate=samplerate, channels=1,
-                        dtype="int16", blocksize=frame_size) as stream:
-        while True:
-            if not _mic_is_open():
-                return None
+    while True:
+        if not _mic_is_open():
+            return None
 
-            chunk, _ = stream.read(frame_size)
-            pcm_bytes = chunk.tobytes()
-            is_speech = _vad.is_speech(pcm_bytes, samplerate)
+        chunk, _ = stream.read(frame_size)
+        pcm_bytes = chunk.tobytes()
+        is_speech = _vad.is_speech(pcm_bytes, samplerate)
 
-            if not active:
-                ring.append((pcm_bytes, is_speech))
-                if sum(s for _, s in ring) > 0.60 * ring.maxlen:
-                    active = True
-                    frames.extend(b for b, _ in ring)
-                    ring.clear()
-            else:
-                frames.append(pcm_bytes)
-                ring.append((pcm_bytes, is_speech))
-                if all(not s for _, s in ring):
-                    break
+        if not active:
+            ring.append((pcm_bytes, is_speech))
+            if sum(s for _, s in ring) > 0.50 * ring.maxlen:
+                active = True
+                frames.extend(b for b, _ in ring)
+                ring.clear()
+        else:
+            frames.append(pcm_bytes)
+            ring.append((pcm_bytes, is_speech))
+            if all(not s for _, s in ring):
+                break
 
     if not frames:
         return None
@@ -250,7 +376,7 @@ def _record_until_silence(samplerate=16000, frame_ms=30, silence_ms=1500):
     return raw_pcm
 
 
-def _pcm_to_wav(pcm_bytes: bytes, samplerate=16000) -> bytes:
+def _pcm_to_wav(pcm_bytes: bytes, samplerate=SAMPLE_RATE) -> bytes:
     buf = io.BytesIO()
     with wave.open(buf, "wb") as wf:
         wf.setnchannels(1)
@@ -268,7 +394,9 @@ def _transcribe(wav_bytes: bytes) -> str:
         data={
             "model":    STT_MODEL,
             "language": "en",
-            "prompt":   WHISPER_PROMPT,
+            # Sentence-style prompt: tells Whisper the output format and language
+            # without listing keywords that it could hallucinate verbatim.
+            "prompt":   "The user is speaking in English about Rwandan government services.",
         },
         timeout=30,
     )
@@ -277,33 +405,56 @@ def _transcribe(wav_bytes: bytes) -> str:
 
 
 def _voice_worker():
-    """Background thread: record → transcribe → push to voice_q."""
-    while True:
-        if not _mic_is_open():
-            time.sleep(0.05)
-            continue
+    """
+    Background thread: record → transcribe → push to voice_q.
 
-        pcm = _record_until_silence()
-        if pcm is None:
-            continue
+    The InputStream is opened ONCE here and kept open for the life of the
+    thread. When the mic is "closed" (muted during TTS), we just drain one
+    frame at a time from the already-open stream instead of tearing the
+    stream down and reopening it — that open/close cycle used to add
+    100-300 ms of latency right at the moment we wanted to start listening.
+    """
+    with sd.InputStream(samplerate=SAMPLE_RATE, channels=1,
+                         dtype="int16", blocksize=FRAME_SIZE) as stream:
+        while True:
+            if not _mic_is_open():
+                # Drain a frame so the stream's internal buffer doesn't
+                # back up while we're muted, then check again.
+                _mic_open_transitioned()  # keeps the closed/open tracker in sync
+                try:
+                    stream.read(FRAME_SIZE)
+                except Exception:
+                    pass
+                continue
 
-        if not _mic_is_open():
-            print("   [VAD] Clip discarded — TTS started during recording")
-            continue
+            if _mic_open_transitioned():
+                # Mic just became ready to listen — play the cue and let
+                # its playback finish BEFORE we start capturing frames,
+                # so the beep itself is never picked up as speech.
+                _play_ready_cue()
 
-        try:
-            wav  = _pcm_to_wav(pcm)
-            text = _transcribe(wav)
-        except Exception as e:
-            print(f"[STT error] {e}")
-            continue
+            pcm = _record_until_silence(stream)
+            if pcm is None:
+                continue
 
-        normalized = text.lower().strip()
-        if not text or normalized in _HALLUCINATIONS:
-            continue
+            if not _mic_is_open():
+                print("   [VAD] Clip discarded — TTS started during recording")
+                continue
 
-        print(f"   You said: {text}")
-        voice_q.put(text)
+            try:
+                wav  = _pcm_to_wav(pcm)
+                text = _transcribe(wav)
+            except Exception as e:
+                print(f"[STT error] {e}")
+                continue
+
+            normalized = text.lower().strip()
+            if not text or normalized in _HALLUCINATIONS:
+                print(f"   [VAD] Hallucination filtered: '{text}'")
+                continue
+
+            print(f"   You said: {text}")
+            voice_q.put(text)
 
 
 threading.Thread(target=_voice_worker, daemon=True, name="voice").start()
@@ -311,18 +462,12 @@ threading.Thread(target=_voice_worker, daemon=True, name="voice").start()
 
 def listen_for_answer(timeout: float = ANSWER_TIMEOUT_S) -> str | None:
     """
-    Flush stale input, honour echo window, then block for a real answer.
-    Returns None if nothing is heard within `timeout` seconds — callers
-    must handle None so the conversation is never permanently frozen.
+    Flush stale input then block for a real answer.
+    Returns None if nothing is heard within `timeout` seconds.
+    The mic gate (_mic_is_open / POST_TTS_MUTE_S) is already enforced in
+    _voice_worker, so we don't need a second sleep here.
     """
-    while not voice_q.empty():
-        voice_q.get_nowait()
-
-    remaining = POST_TTS_MUTE_S - (time.monotonic() - _tts_finished_at)
-    if remaining > 0:
-        print(f"   [Echo guard] waiting {remaining:.2f}s before opening mic...")
-        time.sleep(remaining)
-
+    # Drain anything queued before this call
     while not voice_q.empty():
         voice_q.get_nowait()
 
@@ -349,16 +494,23 @@ def classify_command(text: str):
 _convo_client = Anthropic(
     api_key=LLM_API_KEY,
     base_url=LLM_BASE_URL,
-    timeout=LLM_TIMEOUT_S,      # per-request HTTP timeout passed to the SDK
-    max_retries=0,               # we handle retries ourselves for full control
+    timeout=LLM_TIMEOUT_S,
+    max_retries=0,
 )
 
 CONVERSATION_SYSTEM = """
 You are a voice assistant for Irembo, Rwanda's e-government portal.
 You are the ONLY voice the user hears.
 
+LANGUAGE RULE — NON-NEGOTIABLE:
+- The user ALWAYS speaks in English. Never assume any other language.
+- You ALWAYS respond in English. Never switch to Kinyarwanda, French, or any other language.
+- If the transcription looks like another language, treat it as English anyway and respond in English.
+
 BREVITY IS YOUR MOST IMPORTANT RULE:
 - Every "message" field MUST be 1-2 short sentences MAX. No exceptions.
+- please don't ask the user anything which is not relevant to the service he is looking for. get everything from 
+the supporting_document that you are connected to.
 - Never repeat information already stated.
 - Never greet again mid-conversation.
 - Never explain what you are about to do — just do it.
@@ -384,10 +536,9 @@ COLLECTION RULES:
 - Use "ask_user" to recap all collected data and ask for confirmation before starting.
 - Use "start_task" only after the user has explicitly said yes / confirmed.
 - Never output anything outside the JSON object.
-- English only.
+- Always respond in English regardless of how the input appears.
 """
 
-# Fallback responses spoken when the LLM is unreachable after all retries
 _FALLBACK_RESPONSES = [
     "Sorry, I'm having trouble connecting right now. Could you say that again?",
     "I didn't catch that — the network seems slow. Please try once more.",
@@ -412,28 +563,50 @@ def load_supporting_doc(path="supporting_document.txt"):
     except FileNotFoundError:
         return "the supporting document for conversational RAG was not found."
 
-def chunk_text(text, chunk_size=500):
-    return [text[i:i+chunk_size] for i in range(0, len(text), chunk_size)]
+# ── BM25-only retriever (no transformer, instant startup) ────────
+# Requires: pip install rank-bm25
+from rank_bm25 import BM25Okapi
 
-def retrieve_relevant_chunks(query, chunks, k=3):
-    query_lower = query.lower()
-    scored = []
-    for chunk in chunks:
-        score = sum(word in chunk.lower() for word in query_lower.split())
-        scored.append((score, chunk))
-    scored.sort(reverse=True, key=lambda x: x[0])
-    return [c for _, c in scored[:k]]
+_RETRIEVAL_TOP_K = 3     # chunks returned to the LLM
 
-SUPPORTING_DOC = load_supporting_doc()
-DOC_CHUNKS     = chunk_text(SUPPORTING_DOC)
+def chunk_text(text: str, chunk_size: int = 500) -> list[str]:
+    """Split text into overlapping character-level chunks."""
+    overlap = chunk_size // 5          # 20 % overlap keeps context at boundaries
+    chunks  = []
+    start   = 0
+    while start < len(text):
+        chunks.append(text[start : start + chunk_size])
+        start += chunk_size - overlap
+    return chunks
+
+
+# ── Build BM25 index once at startup (fast, no download) ─────────
+SUPPORTING_DOC    = load_supporting_doc()
+DOC_CHUNKS        = chunk_text(SUPPORTING_DOC)
+_tokenised_chunks = [c.lower().split() for c in DOC_CHUNKS]
+_bm25_index       = BM25Okapi(_tokenised_chunks)
+print("[RAG] BM25 index ready.")
+
 _rag_cache: dict[str, str] = {}
+
+
+def retrieve_relevant_chunks(query: str,
+                              chunks: list[str],
+                              k: int = _RETRIEVAL_TOP_K) -> list[str]:
+    """Rank chunks by BM25 term overlap and return the top-k."""
+    if not chunks:
+        return []
+    scores  = _bm25_index.get_scores(query.lower().split())
+    top_idx = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:k]
+    return [chunks[i] for i in top_idx]
+
 
 def get_rag_context(query: str) -> str:
     key = query.strip().lower()
     if key in _rag_cache:
         return _rag_cache[key]
-    chunks = retrieve_relevant_chunks(query, DOC_CHUNKS)
-    result = "\n\n".join(chunks)
+    top_chunks      = retrieve_relevant_chunks(query, DOC_CHUNKS)
+    result          = "\n\n".join(top_chunks)
     _rag_cache[key] = result
     return result
 
@@ -554,7 +727,7 @@ def conversation_loop(convo_history: list) -> str | None:
 
 
 # ================================================================
-# convo_acknowledge — greetings / farewells only
+# convo_acknowledge — greetings
 # ================================================================
 def convo_acknowledge(trigger: str, convo_history: list) -> str:
     convo_history.append({"role": "user", "content": trigger})
@@ -570,9 +743,8 @@ def convo_acknowledge(trigger: str, convo_history: list) -> str:
 
 
 # ================================================================
-# BROWSER AGENT CONTROLLER
+# BROWSER TASK BUILDER
 # ================================================================
-
 def build_browser_task(confirmed_task: str, facts: "KnownFacts | None" = None) -> str:
     known_section = ""
     if facts and facts.all_known():
@@ -600,8 +772,10 @@ def build_browser_task(confirmed_task: str, facts: "KnownFacts | None" = None) -
         "5. Find the relevant service and click Apply.\n"
         "6. Use KNOWN USER DATA for National ID and phone number.\n"
         "7. Fill the application form using KNOWN USER DATA wherever possible.\n"
-        "   Output WAITING_FOR_USER only for fields whose values you do not have.\n"
+        "for the reason of application if required, if the user have entered the reason which is not one of the options please"
+        "choose other and then specify the reason in the text are that appears after choosing other. "
         "8. Submit the form.\n"
+        "9. pay with the same shared number."
         "9. Report the application reference number.\n"
         "\n"
         "RULES:\n"
@@ -613,19 +787,185 @@ def build_browser_task(confirmed_task: str, facts: "KnownFacts | None" = None) -
     )
 
 
+# ================================================================
+# BROWSER AGENT CONTROLLER  ← reworked to use ChatAnthropic
+# ================================================================
+def _make_browser_llm() -> ChatAnthropic:
+    """
+    Build browser-use's native ChatAnthropic pointing at the CMU AI Gateway.
+    Matches the working template: ChatAnthropic(model=..., base_url=..., api_key=...)
+    """
+    return ChatAnthropic(
+        model=MODEL,
+        base_url=LLM_BASE_URL,
+        api_key=LLM_API_KEY,
+    )
+
+
 class BrowserAgentController:
+    """
+    Runs a browser-use Agent in a dedicated daemon thread using its own
+    asyncio event loop, and exposes thread-safe queues so the synchronous
+    main loop can exchange data with it.
 
-    def __init__(self):
-        self.browser = Browser()
-        self.agent   = Agent(task= build_browser_task(), llm=chatGoogle("gemini-3.1-pro-preview", browser=self.browser))
-        
-    def automate_browser(self):
-        self.agent.run()
-    if __name__ == "__main__":
-        asyncio.run(BrowserAgentController.automate_browser())
+    Queues
+    ------
+    _result_q   : (status: str, payload: str) — posted when the agent finishes
+    _input_req_q: str — raw WAITING_FOR_USER question posted by the agent
+    _answer_q   : str — answer provided by the main loop via provide_answer()
 
-        
+    Control flags
+    -------------
+    _pause_event  : cleared → agent pauses before each action
+    _stop_event   : set    → agent loop exits after the current action
+    """
 
+    # Sentinel injected into the task when the main loop supplies an answer
+    _ANSWER_PREFIX = "USER_ANSWER: "
+
+    def __init__(
+        self,
+        task: str,
+        browser: Browser,
+        convo_history: list,
+    ):
+        self._base_task      = task
+        self._browser        = browser
+        self._convo_history  = convo_history
+
+        self._result_q    : queue.Queue = queue.Queue(maxsize=1)
+        self._input_req_q : queue.Queue = queue.Queue()
+        self._answer_q    : queue.Queue = queue.Queue(maxsize=1)
+
+        self._pause_event = threading.Event()
+        self._pause_event.set()          # not paused initially
+        self._stop_event  = threading.Event()
+
+        self._thread: threading.Thread | None = None
+        self._loop  : asyncio.AbstractEventLoop | None = None
+
+    # ── Public control API ────────────────────────────────────────
+    def start(self) -> threading.Thread:
+        self._thread = threading.Thread(
+            target=self._run_loop,
+            daemon=True,
+            name="browser-agent",
+        )
+        self._thread.start()
+        return self._thread
+
+    def pause(self):
+        self._pause_event.clear()
+
+    def resume(self):
+        self._pause_event.set()
+
+    def stop(self):
+        self._stop_event.set()
+        self._pause_event.set()      # unblock if paused
+
+    def provide_answer(self, question: str, answer: str):
+        """Called by the main loop to hand an answer back to the agent."""
+        self._answer_q.put(f"{self._ANSWER_PREFIX}{answer}")
+
+    def result_queue(self) -> queue.Queue:
+        return self._result_q
+
+    def input_request_queue(self) -> queue.Queue:
+        return self._input_req_q
+
+    # ── Internal async runner ─────────────────────────────────────
+    def _run_loop(self):
+        """Entry point for the daemon thread — owns its own event loop."""
+        self._loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(self._loop)
+        try:
+            result = self._loop.run_until_complete(self._agent_coroutine())
+            self._result_q.put(("done", result))
+        except Exception as exc:
+            print(f"[BrowserAgent] Fatal error: {exc}")
+            self._result_q.put(("error", str(exc)))
+        finally:
+            self._loop.close()
+
+    async def _agent_coroutine(self) -> str:
+        """
+        Runs the browser-use Agent.  After each step we check for
+        WAITING_FOR_USER markers in the agent's last message and broker
+        the answer injection.  Pause / stop flags are also honoured here.
+        """
+        llm          = _make_browser_llm()
+        current_task = self._base_task
+        final_result = ""
+
+        while not self._stop_event.is_set():
+            # ── Pause gate ────────────────────────────────────────
+            if not self._pause_event.is_set():
+                await asyncio.sleep(0.2)
+                continue
+
+            agent = Agent(
+                task=current_task,
+                llm=llm,
+                browser=self._browser,
+                # Run one "macro step" at a time so we can intercept
+                max_actions_per_step=10,
+            )
+
+            try:
+                history = await agent.run(max_steps=50)
+            except Exception as exc:
+                print(f"[BrowserAgent] agent.run error: {exc}")
+                return f"Error during browser task: {exc}"
+
+            # Extract the last text output from the agent history
+            last_output = ""
+            if history and hasattr(history, "final_result"):
+                last_output = history.final_result() or ""
+            elif history:
+                # Fallback: stringify the history object
+                last_output = str(history)
+
+            final_result = last_output
+
+            # ── Check for WAITING_FOR_USER ────────────────────────
+            marker = "WAITING_FOR_USER:"
+            if marker in last_output:
+                # Extract the question text after the marker
+                question_part = last_output.split(marker, 1)[1].strip()
+                # Take only the first line (the question itself)
+                raw_question  = question_part.splitlines()[0].strip()
+
+                print(f"[BrowserAgent] Waiting for user input: {raw_question}")
+                self._input_req_q.put(raw_question)
+
+                # Block until the main loop delivers an answer (or stop fires)
+                answer = None
+                while answer is None and not self._stop_event.is_set():
+                    try:
+                        answer = self._answer_q.get(timeout=1.0)
+                    except queue.Empty:
+                        continue
+
+                if self._stop_event.is_set():
+                    return "Task stopped by user."
+
+                # Inject the answer as an additional instruction for the next
+                # agent run, continuing from where we left off
+                current_task = (
+                    f"{self._base_task}\n\n"
+                    f"CONTINUATION — you previously stopped at:\n"
+                    f"  {raw_question}\n"
+                    f"The user's answer is: {answer.removeprefix(self._ANSWER_PREFIX)}\n"
+                    f"Continue the task from the current browser state. "
+                    f"Do NOT navigate back to the beginning."
+                )
+                continue   # re-run the agent with the enriched task
+
+            # ── No more WAITING_FOR_USER → task is complete ───────
+            break
+
+        return final_result
 
 
 # ================================================================
@@ -809,6 +1149,8 @@ def handle_request(initial_utterance: str) -> bool:
 
     browser      = Browser()
     browser_task = build_browser_task(confirmed_task, facts)
+
+    # ── Instantiate the reworked controller ──────────────────────
     controller   = BrowserAgentController(browser_task, browser, convo_history)
     agent_thread = controller.start()
     done_q       = controller.result_queue()
@@ -907,6 +1249,11 @@ def handle_request(initial_utterance: str) -> bool:
 # MAIN ENTRY POINT
 # ================================================================
 def main():
+    # Warm up Piper (voice model + output stream) at startup rather than
+    # on the first speak() call, so even the very first utterance gets
+    # the fast path.
+    _get_tts_stream()
+
     startup_history: list = []
     convo_acknowledge(
         "Greet user. Two sentences max: who you are and then kindly ask them to let you know what they want",

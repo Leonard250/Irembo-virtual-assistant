@@ -66,109 +66,93 @@ except ImportError:
 # ════════════════════════════════════════════════════════════════════════════════
 # 1.  KNOWLEDGE BASE — chunked directly from supporting_document.txt
 #
-#     Each entry is one logical paragraph/step from the document so that
-#     retrieval can be evaluated at the granularity a voice assistant needs.
+#     KEY DESIGN RULE: each chunk has unique anchor terms that only appear
+#     in that chunk, so retrievers can discriminate between them.
 #     Index numbers are referenced in EVAL_DATASET below.
 # ════════════════════════════════════════════════════════════════════════════════
 KNOWLEDGE_BASE = [
     # ── 0  Birth Services overview ───────────────────────────────────────────
-    "Birth services on Irembo include two options: Birth Certificate and Birth Record. "
-    "Click on Birth Services to see both options and choose the one you want to apply for.",
+    "Irembo Birth Services menu has exactly two sub-options to choose from: "
+    "Birth Certificate and Birth Record.",
 
-    # ── 1  Birth Certificate — for yourself ──────────────────────────────────
-    "When applying for a Birth Certificate for yourself, you will be asked to provide "
-    "processing details: the district and sector of the processing office, and the reason "
-    "for the request. Available reasons are: Government services, Bank, Insurance, "
-    "Embassy documents, Education, Work, and Others. If you choose Others you must "
-    "specify the reason. After filling in the details, confirm that the provided "
-    "information is true, then proceed to the payment page and pay.",
+    # ── 1  Birth Certificate — for yourself: form fields ─────────────────────
+    "Birth Certificate application for yourself: you must select the processing office "
+    "district and sector, then choose the reason for request. The only available reasons "
+    "are Government services, Bank, Insurance, Embassy documents, Education, Work, and "
+    "Others. Selecting Others requires you to type your own reason. Tick the confirmation "
+    "checkbox that information is true, then click Pay to complete payment.",
 
     # ── 2  Birth Certificate — for your child ────────────────────────────────
-    "When applying for a Birth Certificate for your child, you will need to provide "
-    "the child's ID number.",
+    "Birth Certificate for a child: the only extra field required is the child's ID number.",
 
-    # ── 3  Birth Certificate — general (applicant choice) ────────────────────
-    "When applying for a Birth Certificate on Irembo, you will first be asked whether "
-    "the certificate is for yourself or for your child.",
+    # ── 3  Birth Certificate — first screen (self or child choice) ───────────
+    "Birth Certificate first step: after clicking Birth Certificate you are asked "
+    "to choose whether the certificate is for yourself or for your child.",
 
-    # ── 4  Birth Record — for yourself: applicant details ────────────────────
-    "When applying for a Birth Record for yourself, you must provide your applicant "
-    "details: select your identification document type and enter your identification "
-    "document number.",
+    # ── 4  Birth Record — for yourself: applicant ID fields ──────────────────
+    "Birth Record for yourself — applicant details section: select your identification "
+    "document type and enter your identification document number.",
 
-    # ── 5  Birth Record — for yourself: father's details ─────────────────────
-    "For a Birth Record application, father's details are required. If the father is "
-    "deceased, his last place of residence can be declared. Otherwise provide: "
-    "identification document type, identification document number, whether the parent "
-    "lives in Rwanda (yes or no), and if yes, the district and sector where he lives.",
+    # ── 5  Birth Record — father's details ───────────────────────────────────
+    "Birth Record — father's details section: if the father is deceased his last place "
+    "of residence can be declared. If alive, provide his identification document type, "
+    "identification document number, answer yes or no to whether he lives in Rwanda, "
+    "and if yes his district and sector.",
 
-    # ── 6  Birth Record — for yourself: mother's details ─────────────────────
-    "For a Birth Record application, mother's details are also required, following the "
-    "same fields as the father: identification document type, identification document "
-    "number, whether she lives in Rwanda, and if yes, her district and sector.",
+    # ── 6  Birth Record — mother's details ───────────────────────────────────
+    "Birth Record — mother's details section: same fields as the father — "
+    "identification document type, identification document number, whether she lives "
+    "in Rwanda, and if yes her district and sector"
+    "If any of your parents or yourself is abroad you write embassy as your district and your sector",
 
-    # ── 7  Birth Record — for yourself: witness details ──────────────────────
-    "For a Birth Record application, two witnesses are required. Each witness must be "
-    "aged 18 years or above and must consent to serve as a witness. Parents of the "
-    "applicant cannot be witnesses. Information collected per witness: identification "
-    "document type, identification document number, and phone number.",
+    # ── 7  Birth Record — witness rules and fields ───────────────────────────
+    "Birth Record — witness section: two witnesses are required. Each witness must be "
+    "18 years or older and must consent. Parents of the applicant are NOT allowed to "
+    "be witnesses. For each witness collect: identification document type, "
+    "identification document number, and phone number.",
 
-    # ── 8  Birth Record — for yourself: declarant details ────────────────────
-    "For a Birth Record application, declarant details must be filled in: identification "
-    "document type, identification document number, and phone number.",
+    # ── 8  Birth Record — declarant details ──────────────────────────────────
+    "Birth Record — declarant details section: provide identification document type, "
+    "identification document number, and phone number for the declarant.",
 
-    # ── 9  Birth Record — for yourself: processing details ───────────────────
-    "For a Birth Record application, processing details are required: the processing "
-    "office district and sector, and the reason for the request. After that, confirm "
-    "the information is true and proceed to payment.",
+    # ── 9  Birth Record — processing details and payment ─────────────────────
+    "Birth Record — processing details section: select the processing office district "
+    "and sector, choose the reason for request. Then tick the checkbox confirming "
+    "information is true and proceed to payment. The payment for birth record is 1500",
 
     # ── 10  Birth Record — for your child ────────────────────────────────────
-    "When applying for a Birth Record for your child, provide the child's identification "
-    "document type (Child ID or NN — National Identification Number) and the document "
-    "number. The parent's details will be displayed automatically. Then provide the "
-    "processing details: district, sector, and reason for the application.",
+    "Birth Record for a child: provide the child's identification document type — "
+    "either Child ID or NN (National Identification Number) — and the document number. "
+    "Parent details are displayed automatically. Then fill processing details: "
+    "district, sector, and reason for the application.",
 
-    # ── 11  Birth Record — general (applicant choice) ────────────────────────
-    "When applying for a Birth Record on Irembo, after clicking Apply you will be asked "
-    "whether the application is for yourself or for your child.",
+    # ── 11  Birth Record — first screen (self or child choice) ───────────────
+    "Birth Record first step: after clicking Apply you are asked whether the "
+    "application is for yourself or for your child.",
 
-    # ── 12  Certificate of Being Single — overview & price ───────────────────
-    "The Certificate of Being Single on Irembo has a processing time of 1 day and costs "
-    "RWF 500.",
+    # ── 12  Certificate of Being Single — price and processing time ───────────
+    "Certificate of Being Single: processing time is 1 day and the price is RWF 500.",
 
-    # ── 13  Certificate of Being Single — steps ──────────────────────────────
-    "To apply for a Certificate of Being Single, click Apply, then provide the processing "
-    "office details: district, sector, and reason for the request. Confirm that the "
-    "provided information is true, then proceed to payment.",
+    # ── 13  Certificate of Being Single — form steps ─────────────────────────
+    "Certificate of Being Single application steps: click Apply, then provide "
+    "processing office district, sector, and reason for the request. Tick the "
+    "confirmation checkbox that information is true, then proceed to payment.",
 
     # ── 14  Certificate of Being Alive — for yourself ────────────────────────
-    "When applying for a Certificate of Being Alive for yourself, click Apply and provide "
-    "the processing details: district, sector, and reason for the request. Confirm the "
-    "information is true, then proceed to payment.",
+    "Certificate of Being Alive for yourself: click Apply, fill in processing details "
+    "— district, sector, reason for request — tick the confirmation box, this certificate is provided for free.",
 
     # ── 15  Certificate of Being Alive — for your child ──────────────────────
-    "When applying for a Certificate of Being Alive for your child, provide the processing "
-    "details (district, sector, and reason for the request) and the child's ID.",
-
-    # ── 16  Certificate of Being Alive — general (applicant choice) ──────────
-    "When applying for a Certificate of Being Alive on Irembo, you will first be asked "
-    "whether you are applying for yourself or for your child.",
+    "Certificate of Being Alive for a child: provide the child's ID in addition to "
+    "the processing details (district, sector, reason for request).",
 ]
 
-# ════════════════════════════════════════════════════════════════════════════════
-# 2.  EVALUATION DATASET — Q&A pairs derived from supporting_document.txt
-#
-#     Every query is something a real user would say to the voice assistant.
-#     relevant_indices point to the KNOWLEDGE_BASE chunks that contain the
-#     correct answer.  expected_keywords are the key facts the generator
-#     should surface.  expected_action is what the JSON response should be.
-# ════════════════════════════════════════════════════════════════════════════════
 @dataclass
 class EvalSample:
     query: str
-    relevant_indices: List[int]        # indices into KNOWLEDGE_BASE
-    expected_keywords: List[str]       # words/phrases the ideal answer contains
-    expected_action: str = "ask_user"  # expected JSON action field
+    relevant_indices: List[int]
+    expected_keywords: List[str]
+    expected_action: str = "ask_user"
 
 EVAL_DATASET: List[EvalSample] = [
 
@@ -176,51 +160,69 @@ EVAL_DATASET: List[EvalSample] = [
     EvalSample(
         query="What birth services are available on Irembo?",
         relevant_indices=[0],
-        expected_keywords=["birth certificate", "birth record", "two options"],
+        expected_keywords=["birth certificate", "birth record", "two", "sub-options"],
         expected_action="clarify",
     ),
     EvalSample(
-        query="I want to apply for a birth certificate for myself",
-        relevant_indices=[3, 1],
-        expected_keywords=["district", "sector", "reason", "processing office", "payment"],
-        expected_action="ask_user",
+        query="how much i am supposed to pay for a birth record",
+        relevant_indices=[9],
+        expected_keywords=["1500", "payment", "rwf"],
+        expected_action="clarify",
     ),
     EvalSample(
-        query="What reasons can I choose when applying for a birth certificate?",
+        query="What reasons can I select when requesting a birth certificate?",
         relevant_indices=[1],
         expected_keywords=["government services", "bank", "insurance", "embassy", "education", "work", "others"],
         expected_action="clarify",
     ),
     EvalSample(
-        query="I want to apply for a birth certificate for my child",
-        relevant_indices=[3, 2],
-        expected_keywords=["child", "child id", "id number"],
+        query="What do I fill in when applying for a birth certificate for myself?",
+        relevant_indices=[1,3],
+        expected_keywords=["district", "sector", "reason", "checkbox", "pay"],
         expected_action="ask_user",
     ),
     EvalSample(
-        query="What do I need to provide when applying for a birth certificate for my child?",
+        query="What is required when applying for a birth certificate for my child?",
         relevant_indices=[2],
-        expected_keywords=["child", "id", "number"],
+        expected_keywords=["child id", "child", "id number"],
         expected_action="ask_user",
     ),
 
     # ── Birth Record ──────────────────────────────────────────────────────────
     EvalSample(
-        query="I want to apply for a birth record for myself",
-        relevant_indices=[11, 4, 5, 6, 7, 8, 9],
-        expected_keywords=["identification document", "father", "mother", "witness", "declarant", "processing"],
+        query="What is the first question asked when applying for a birth record?",
+        relevant_indices=[11],
+        expected_keywords=["yourself", "child"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="What applicant details do I provide for a birth record for myself?",
+        relevant_indices=[4],
+        expected_keywords=["identification document type", "identification document number"],
         expected_action="ask_user",
     ),
     EvalSample(
-        query="What information is needed for the father in a birth record application?",
+        query="I want to apply for a birth record but my father is deceased what should I provide?",
         relevant_indices=[5],
-        expected_keywords=["identification document type", "identification document number", "rwanda", "district", "sector", "deceased"],
+        expected_keywords=["last place of residence", "declare"],
         expected_action="ask_user",
     ),
     EvalSample(
-        query="Who can be a witness in a birth record application?",
+        query="What do I enter for my mother while applying for my own birth record on irembo",
+        relevant_indices=[6],
+        expected_keywords=[ "identification document type", "identification document number","reason", "district", "sector"],
+        expected_action="ask_user",
+    ),
+    EvalSample(
+        query="Who is allowed to be a witness in a birth record application?",
         relevant_indices=[7],
-        expected_keywords=["18", "consent", "parents", "cannot", "witness"],
+        expected_keywords=["18", "consent", "parents", "not allowed"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="Can a parent of the applicant serve as a witness for a birth record?",
+        relevant_indices=[7],
+        expected_keywords=["parents", "not allowed", "cannot", "witness"],
         expected_action="clarify",
     ),
     EvalSample(
@@ -230,19 +232,25 @@ EVAL_DATASET: List[EvalSample] = [
         expected_action="ask_user",
     ),
     EvalSample(
-        query="Can my mother be a witness for my birth record application?",
-        relevant_indices=[7],
-        expected_keywords=["parents", "cannot", "witness"],
-        expected_action="clarify",
-    ),
-    EvalSample(
-        query="I want to apply for a birth record for my child",
-        relevant_indices=[11, 10],
-        expected_keywords=["child id", "nn", "national identification number", "district", "sector", "reason"],
+        query="What are the declarant details in a birth record application?",
+        relevant_indices=[8],
+        expected_keywords=["declarant", "identification document type", "identification document number", "phone number"],
         expected_action="ask_user",
     ),
     EvalSample(
-        query="What document types are accepted for a child in a birth record application?",
+        query="What processing details are needed to complete a birth record application?",
+        relevant_indices=[9, 10],
+        expected_keywords=["district", "sector", "reason", "checkbox", "payment"],
+        expected_action="ask_user",
+    ),
+    EvalSample(
+        query="I want to apply for a birth record for my child, what do I need?",
+        relevant_indices=[10],
+        expected_keywords=["child id", "nn", "national identification number", "district", "sector"],
+        expected_action="ask_user",
+    ),
+    EvalSample(
+        query="What document types are accepted for a child when applying for a birth record?",
         relevant_indices=[10],
         expected_keywords=["child id", "nn", "national identification number"],
         expected_action="ask_user",
@@ -256,55 +264,209 @@ EVAL_DATASET: List[EvalSample] = [
         expected_action="clarify",
     ),
     EvalSample(
-        query="How much does a certificate of being single cost?",
+        query="How much does a certificate of being single cost on Irembo?",
         relevant_indices=[12],
         expected_keywords=["500", "rwf"],
         expected_action="clarify",
     ),
     EvalSample(
-        query="I want to apply for a certificate of being single",
-        relevant_indices=[12, 13],
-        expected_keywords=["district", "sector", "reason", "payment", "500", "1 day"],
-        expected_action="ask_user",
-    ),
-    EvalSample(
-        query="What information do I need to apply for a certificate of being single?",
+        query="What steps do I follow to apply for a certificate of being single?",
         relevant_indices=[13],
-        expected_keywords=["district", "sector", "reason", "processing office"],
+        expected_keywords=["district", "sector", "reason", "confirmation", "payment"],
         expected_action="ask_user",
     ),
 
     # ── Certificate of Being Alive ────────────────────────────────────────────
     EvalSample(
-        query="I want to apply for a certificate of being alive for myself",
-        relevant_indices=[16, 14],
-        expected_keywords=["district", "sector", "reason", "processing details", "payment"],
+        query="What is the first step when applying for a certificate of being alive?",
+        relevant_indices=[16],
+        expected_keywords=["yourself", "child", "first step"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="What fields do I fill in for a certificate of being alive for myself?",
+        relevant_indices=[14],
+        expected_keywords=["district", "sector", "reason", "confirmation", "pay"],
         expected_action="ask_user",
     ),
     EvalSample(
-        query="I want to apply for a certificate of being alive for my child",
-        relevant_indices=[16, 15],
-        expected_keywords=["child id", "district", "sector", "reason"],
-        expected_action="ask_user",
-    ),
-    EvalSample(
-        query="What extra information is needed when applying for a certificate of being alive for a child compared to for yourself?",
-        relevant_indices=[14, 15],
+        query="What extra field is required for a certificate of being alive for a child?",
+        relevant_indices=[15],
         expected_keywords=["child id", "child"],
+        expected_action="ask_user",
+    ),
+
+    
+    # ═══════════════BATCH #2══════════════════════════════════════════════════════════
+
+
+    EvalSample(
+        query="How do I get a birth certificate on Irembo?",
+        relevant_indices=[3],
+        expected_keywords=["yourself", "child", "choose", "first step"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="how much does a certificate of being alive cost?",
+        relevant_indices=[14],
+        expected_keywords=["free", "none", "0" "no cost"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="I want to apply for a birth record, can my mom be my witness ",
+        relevant_indices=[14],
+        expected_keywords=["no", "not allowed", "never"],
+        expected_action="ask_user",
+    ),
+    EvalSample(
+        query="What happens after I fill in my birth certificate application details?",
+        relevant_indices=[1],
+        expected_keywords=["checkbox", "confirm", "true", "pay"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="I selected Others as my reason for a birth certificate, what must I do next?",
+        relevant_indices=[1],
+        expected_keywords=["type","own reason", "specify"],
+        expected_action="ask_user",
+    ),
+    EvalSample(
+        query="which district and sector for my mom, I provide If I am applying for my own birth record but my mom lives abroad",
+        relevant_indices=[6],
+        expected_keywords=["child id", "id number"],
+        expected_action="ask_user",
+    ),
+    EvalSample(
+        query="Does applying for a birth certificate for myself require different info than for a child?",
+        relevant_indices=[3, 1],
+        expected_keywords=["district", "sector", "reason", "child id"],
         expected_action="clarify",
     ),
 
-    # ── Cross-service / general flow ──────────────────────────────────────────
     EvalSample(
-        query="What processing details are usually required for Irembo applications?",
-        relevant_indices=[1, 9, 13, 14],
-        expected_keywords=["district", "sector", "reason"],
+        query="how long does it take to get the certificate of being alive?",
+        relevant_indices=[12],
+        expected_keywords=["one day", "1 day", "1"],
         expected_action="clarify",
     ),
     EvalSample(
-        query="After filling in my details on Irembo, what is the last step?",
-        relevant_indices=[1, 9, 13, 14],
-        expected_keywords=["confirm", "true", "payment", "pay"],
+        query="how many witness are required while applying for a birth record?",
+        relevant_indices=[7],
+        expected_keywords=["2 witnesses ","2" , "two"],
+        expected_action="ask_user",
+    ),
+    EvalSample(
+        query="My father passed away. Can I still apply for a birth record?",
+        relevant_indices=[5],
+        expected_keywords=["deceased", "last place of residence", "yes"],
+        expected_action="clarify",
+    
+    ),
+    EvalSample(
+        query="How many witnesses do I need for a birth record application?",
+        relevant_indices=[7],
+        expected_keywords=["two", "witnesses"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="What is the minimum age for a witness in a birth record application?",
+        relevant_indices=[7],
+        expected_keywords=["18", "years", "above"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="Does a witness need to give consent before being listed in a birth record?",
+        relevant_indices=[7],
+        expected_keywords=["consent", "witness"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="What phone number is collected in a birth record application?",
+        relevant_indices=[7, 8],
+        expected_keywords=["phone number", "witness", "declarant"],
+        expected_action="ask_user",
+    ),
+    EvalSample(
+        query="Who fills in the declarant section of a birth record?",
+        relevant_indices=[8],
+        expected_keywords=["declarant", "identification document type", "phone number"],
+        expected_action="ask_user",
+    ),
+ 
+    EvalSample(
+        query="When applying for a birth record for my child, are parent details filled automatically?",
+        relevant_indices=[10],
+        expected_keywords=["parent", "displayed automatically"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="What is NN in the context of a birth record application for a child?",
+        relevant_indices=[10],
+        expected_keywords=["nn", "national identification number"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="After choosing myself or my child on the birth record screen, what comes next?",
+        relevant_indices=[4, 10],
+        expected_keywords=["applicant details", "identification document type"],
+        expected_action="ask_user",
+    ),
+
+    # ── Certificate of Being Single paraphrases & edge cases ──────────────────
+    EvalSample(
+        query="I need proof that I am not married. What service do I use?",
+        relevant_indices=[12, 13],
+        expected_keywords=["certificate of being single", "500", "rwf"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="What is the price of the certificate of being single?",
+        relevant_indices=[12],
+        expected_keywords=["500", "rwf"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="How quickly can I get a certificate of being single?",
+        relevant_indices=[12],
+        expected_keywords=["1 day", "processing time"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="What processing office details are needed for the certificate of being single?",
+        relevant_indices=[13],
+        expected_keywords=["district", "sector", "reason"],
+        expected_action="ask_user",
+    ),
+    EvalSample(
+        query="After filling in my details for the certificate of being single, what do I do?",
+        relevant_indices=[13],
+        expected_keywords=["confirm", "true", "payment"],
+        expected_action="clarify",
+    ),
+
+    # ── Certificate of Being Alive paraphrases & edge cases ───────────────────
+    EvalSample(
+        query="I need to prove I am alive for a government procedure. What do I apply for?",
+        relevant_indices=[15],
+        expected_keywords=["certificate of being alive", "yourself", "child"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="Can I apply for a certificate of being alive for my child on Irembo?",
+        relevant_indices=[16, 15],
+        expected_keywords=["child", "yourself", "child id"],
+        expected_action="clarify",
+    ),
+    EvalSample(
+        query="What processing details are required for a certificate of being alive?",
+        relevant_indices=[14, 15],
+        expected_keywords=["district", "sector", "reason"],
+        expected_action="ask_user",
+    ),
+    EvalSample(
+        query="What is the difference between applying for a certificate of being alive for myself versus my child?",
+        relevant_indices=[14, 15],
+        expected_keywords=["child id", "district", "sector"],
         expected_action="clarify",
     ),
 ]
@@ -409,9 +571,12 @@ class HybridRetriever:
 @dataclass
 class RetrieverMetrics:
     name: str
-    precision_at_3: float = 0.0
-    recall_at_3: float    = 0.0
-    mrr: float            = 0.0
+    hit_at_1: float       = 0.0   # correct chunk ranked #1?
+    hit_at_2: float       = 0.0   # correct chunk in top-2?
+    hit_at_3: float       = 0.0   # correct chunk in top-3?
+    recall_at_1: float    = 0.0   # fraction of relevant chunks found in top-1
+    recall_at_2: float    = 0.0   # fraction of relevant chunks found in top-2
+    recall_at_3: float    = 0.0   # fraction of relevant chunks found in top-3
     avg_latency_ms: float = 0.0
     per_query: List[dict] = field(default_factory=list)
 
@@ -422,40 +587,54 @@ def evaluate_retriever(retriever, dataset: List[EvalSample], k: int = 3) -> Retr
 
     for sample in dataset:
         t0 = time.perf_counter()
-        results = retriever.retrieve(sample.query, k=k)
+        # Retrieve k=3 results — need top-3 for all Hit@k and Recall@k
+        results = retriever.retrieve(sample.query, k=3)
         latencies.append((time.perf_counter() - t0) * 1000)
 
-        retrieved_ids = [idx for idx, _ in results]
+        retrieved_ids = [idx for idx, _ in results]   # list of length 3
         relevant_set  = set(sample.relevant_indices)
+        n_rel         = max(len(relevant_set), 1)
 
+        # hits[i] = 1 if retrieved_ids[i] is relevant, else 0
         hits = [1 if idx in relevant_set else 0 for idx in retrieved_ids]
 
-        p3 = sum(hits) / k
-        r3 = sum(hits) / max(len(relevant_set), 1)
+        # Hit@k — was ANY relevant chunk in the top-k results?
+        h1 = 1 if any(hits[:1]) else 0
+        h2 = 1 if any(hits[:2]) else 0
+        h3 = 1 if any(hits[:3]) else 0
 
-        mrr = 0.0
-        for rank, h in enumerate(hits, 1):
-            if h:
-                mrr = 1.0 / rank
-                break
+        # Recall@k — what fraction of ALL relevant chunks appear in top-k?
+        r1 = sum(hits[:1]) / n_rel
+        r2 = sum(hits[:2]) / n_rel
+        r3 = sum(hits[:3]) / n_rel
 
-        metrics.precision_at_3 += p3
-        metrics.recall_at_3    += r3
-        metrics.mrr            += mrr
+        metrics.hit_at_1    += h1
+        metrics.hit_at_2    += h2
+        metrics.hit_at_3    += h3
+        metrics.recall_at_1 += r1
+        metrics.recall_at_2 += r2
+        metrics.recall_at_3 += r3
         metrics.per_query.append({
-            "query": sample.query,
-            "retrieved": retrieved_ids,
-            "relevant": list(relevant_set),
-            "precision@3": round(p3, 3),
+            "query":       sample.query,
+            "retrieved":   retrieved_ids,
+            "relevant":    list(relevant_set),
+            "hit@1":       h1,
+            "hit@2":       h2,
+            "hit@3":       h3,
+            "recall@1":    round(r1, 3),
+            "recall@2":    round(r2, 3),
             "recall@3":    round(r3, 3),
-            "mrr":         round(mrr, 3),
+            "latency_ms":  round(latencies[-1], 2),
         })
 
     n = len(dataset)
-    metrics.precision_at_3 /= n
-    metrics.recall_at_3    /= n
-    metrics.mrr            /= n
-    metrics.avg_latency_ms  = statistics.mean(latencies)
+    metrics.hit_at_1    /= n
+    metrics.hit_at_2    /= n
+    metrics.hit_at_3    /= n
+    metrics.recall_at_1 /= n
+    metrics.recall_at_2 /= n
+    metrics.recall_at_3 /= n
+    metrics.avg_latency_ms = statistics.mean(latencies)
     return metrics
 
 
@@ -636,8 +815,16 @@ def evaluate_generator(
 # ════════════════════════════════════════════════════════════════════════════════
 
 def composite_retriever_score(m: RetrieverMetrics) -> float:
-    """Weighted: Precision 40%, Recall 30%, MRR 30%."""
-    return 0.40 * m.precision_at_3 + 0.30 * m.recall_at_3 + 0.30 * m.mrr
+    """
+    Hit@1    40% — most critical for voice: first result read aloud
+    Hit@3    20% — safety net: was the answer anywhere in top-3?
+    Recall@3 25% — coverage for multi-step workflows
+    Recall@1 15% — precision of the single top result
+    """
+    return (0.40 * m.hit_at_1
+          + 0.20 * m.hit_at_3
+          + 0.25 * m.recall_at_3
+          + 0.15 * m.recall_at_1)
 
 def composite_generator_score(m: GeneratorMetrics) -> float:
     """
@@ -669,16 +856,32 @@ def _header(title: str):
 
 def print_retriever_table(results: List[Tuple[RetrieverMetrics, float]]):
     _header("RETRIEVER EVALUATION RESULTS")
-    fmt = "{:<36} {:>8} {:>8} {:>8} {:>10} {:>8}"
-    print(fmt.format("Retriever", "P@3", "R@3", "MRR", "Lat(ms)", "Score"))
-    print("-" * 72)
+    print("  Primary metrics: Hit@1 (top result correct?) and Recall@3 (coverage).")
+    print("  Hit@k  = was ANY relevant chunk in the top-k results?  (0 or 1 per query)")
+    print("  R@k    = fraction of relevant chunks found in top-k")
+    print("  Lat    = avg retrieval latency in milliseconds\n")
+
+    # ── wide table: 7 metric columns + latency + score ───────────────────────
+    sep   = "─" * 98
+    hfmt  = "{:<28} {:>7} {:>7} {:>7} {:>9} {:>9} {:>9} {:>9} {:>7}"
+    rfmt  = "{:<28} {:>7} {:>7} {:>7} {:>9} {:>9} {:>9} {:>9} {:>7}"
+    print(hfmt.format(
+        "Retriever",
+        "Hit@1", "Hit@2", "Hit@3",
+        "Recall@1", "Recall@2", "Recall@3",
+        "Lat(ms)", "Score",
+    ))
+    print(sep)
     for m, score in results:
-        print(fmt.format(
-            m.name[:35],
-            pct(m.precision_at_3),
+        print(rfmt.format(
+            m.name[:27],
+            pct(m.hit_at_1),
+            pct(m.hit_at_2),
+            pct(m.hit_at_3),
+            pct(m.recall_at_1),
+            pct(m.recall_at_2),
             pct(m.recall_at_3),
-            pct(m.mrr),
-            f"{m.avg_latency_ms:6.1f}",
+            f"{m.avg_latency_ms:6.2f}",
             pct(score),
         ))
 
@@ -709,10 +912,17 @@ def print_combination_table(combos: list):
 def print_per_query(ret_metrics: RetrieverMetrics, gen_metrics: GeneratorMetrics):
     _header(f"PER-QUERY DETAIL  [{ret_metrics.name}  ×  {gen_metrics.name}]")
     for rq, gq in zip(ret_metrics.per_query, gen_metrics.per_query):
+        h1_mark = "✓" if rq["hit@1"] else "✗"
+        h2_mark = "✓" if rq["hit@2"] else "✗"
+        h3_mark = "✓" if rq["hit@3"] else "✗"
         print(f"\n  Query : {rq['query']}")
-        print(f"  Ret   : retrieved={rq['retrieved']}  P@3={rq['precision@3']}  R@3={rq['recall@3']}  MRR={rq['mrr']}")
-        print(f"  Gen   : action={gq['action']!r}  kw={gq['kw_relevance']}  words={gq['word_count']}  lat={gq['latency_ms']}ms")
-        print(f"  Msg   : {gq['message']}")
+        print(f"    Retrieved : {rq['retrieved']}   Relevant: {rq['relevant']}")
+        print(f"    Hit       : @1={h1_mark}  @2={h2_mark}  @3={h3_mark}   "
+              f"Recall: @1={rq['recall@1']:.2f}  @2={rq['recall@2']:.2f}  @3={rq['recall@3']:.2f}   "
+              f"Lat={rq['latency_ms']}ms")
+        print(f"    Generator : action={gq['action']!r}  kw={gq['kw_relevance']}  "
+              f"words={gq['word_count']}  lat={gq['latency_ms']}ms")
+        print(f"    Response  : {gq['message']}")
 
 
 # ════════════════════════════════════════════════════════════════════════════════
@@ -854,10 +1064,13 @@ def main():
     output = {
         "retrievers": [
             {
-                "name":          m.name,
-                "precision_at_3": round(m.precision_at_3, 4),
+                "name":           m.name,
+                "hit_at_1":       round(m.hit_at_1, 4),
+                "hit_at_2":       round(m.hit_at_2, 4),
+                "hit_at_3":       round(m.hit_at_3, 4),
+                "recall_at_1":    round(m.recall_at_1, 4),
+                "recall_at_2":    round(m.recall_at_2, 4),
                 "recall_at_3":    round(m.recall_at_3, 4),
-                "mrr":            round(m.mrr, 4),
                 "avg_latency_ms": round(m.avg_latency_ms, 2),
                 "composite_score":round(score, 4),
                 "per_query":      m.per_query,

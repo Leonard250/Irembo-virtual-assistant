@@ -1,12 +1,14 @@
 IREMBO GOVERNMENT SERVICES — REQUIRED FIELDS REFERENCE
 ============================================================
 
+For whatever the service the user is looking for, he is supposed to login first.
+
 1. Birth services (birth certificate and birth record)
 on clicking on birth services,  you can find 2 options and choose the one you want to apply for. Those fields are 
-birth certificate and birth record. 
+birth certificate and birth record.
 
 1.1 BIRTH CERTIFICATE
- on clicking on birth certificate, you will be asked whether it is for yourself or for your child
+here you click on birth service and click on dropdown menu to select birth certificate and then click on apply. you will be asked whether it is for yourself or for your child
 on chosing yourself, you will then asked to provide the processing details which is the district and sector for processing office and 
 the details for the request. please know that the only available the reason for request the user can choose from are:
 Government services, Bank, insurance, Embassy documents, Education, work and others on clicking others, the user
@@ -38,10 +40,76 @@ and parent's details will be displayed. and then you will need to provide the pr
 2. Certificate of being single
 on clicking on the certificate of being single, the information are displayed that the processing time is 1 day
 price is rwf 500, 
-and you will be required to click on apply, then the user will be asked the details of the processing office (district, sector and the reason of request)
+and you will be required to click on apply, then the user will be asked the details of the processing office (district, sector and the reason of request). 
+please know that the only available the reason for request the user can choose from are:
+Government services, Bank, insurance, Embassy documents, Education, work and others on clicking others, the user
+will be required to specify the reason for the request
+bank, work
 and then next will be confirming wether the provided information is true and then proceed to payment.
 
 3. Certificate of being Alive
+please click on certificate of being alive, 
 you will be asked to identify whether you are applying for yourself or for your child, if 
 it is for yourself on clicking apply you will requested to provide the processing details (district, sector and the reason for request) and then confirm whether the provided information is true and then proceed to payment.
-if you are applying for your child, you will need to provide the processing details (district, sector and the reason for request) and the child id. 
+if you are applying for your child, you will need to provide the processing details (district, sector and the reason for request) and the child id.  please know that the only available the reason for request the user can choose from are:
+Government services, Bank, insurance, Embassy documents, Education, work and others on clicking others, the user
+will be required to specify the reason for the request
+
+4. Laboratory test
+this service is found under health section and select laboratory test.
+upon clicking on laboratory you read what shows up 
+and then click on apply, you will presented with a form to fill in the required details. for the identification type choose 
+Rwandan National ID,  upon choosing it you will be asked to provide the national id number, please ask the user to provide you with national id 
+number then the user is asked to select the laboratory test (choose from Anemia, Blood transusion related tests,Bone related tests, coagulation, endicrinology, liver function-related ttes
+infectious diseases related tests, kidney function related tests, tumor markers, therapeutic drug monitoring, drug of abuse, family related tests, HIV foollow-up tests, DNA related tests)
+
+The user is then requested to select the vaccination related test  between Meningitis, Anti-Rabic then you will requested to to select the best you would like to use 
+so as to receive the notification whether by email or phone if by email you are requested to provide the Phone number if it is by  phone number you are also required to provide it you can also
+opt for using the same phone number as your account after then you click submit and then pay. redout the BILL ID or reference number for the requested service.
+
+5. Yellow fever vaccination certificate.
+
+This service is also found under health section and select yellow fever vaccination certificate. upon clicking on yellow fever vaccination certificate. The form opens where you have to fill your nationality, identification document number and the birth of date for verification, select 
+vaccination center(options are: RBC vaccinaton centre, cornum (kimisagara) health centre, Kicukiro health centre, Gatenga Health centre, Kacyiru health  centre) then you will need to choose the vaccination data and time  then after having 
+everything completed click on next and then you will be provide the phone number for verification or email depending on your 
+preference and then check the checkbox that everythiing provided after confirming that the information provided is true and then proceed to payment by clicking on pay.    
+
+6. certificate of nationality.
+
+This certificate is found under identification section and then find cerfiticate of nationality. upon clicking on certificate
+of nationality there comes an interface asking whether you are applying for yourself of for your child and then click apply, if 
+the application it is for yourself you proceed with providing the processing details (district, sector and the reason for request) and then confirm whether the provided information is true and then proceed to payment. if you are applying for your child, you will need to provide the processing details (district, sector and the reason for request) and the child id.  please know that the only available the reason for request the user can choose from are:
+work, bank, government services, insurance , embassy docyments, education and others on clicking others, the user
+will be required to specify the reason for the request. and whenever the user provide any reason which is not specific 
+it will be considered as others . then proceed on clicking click then you will check the checkbox to confirm whether the provided information is true and then proceed to payment by clicking on pay. 
+note if you are applying for your child you will also need to provide the child id
+7. Certificate of full identity. 
+
+This certificate is also found under identification section and then find certificate of full identity. upon clicking on certificate of full identity
+you will be required to select whether you are applying for yourself or for your child and then click apply , if the application it is for yourself you will be asked to select the occupation (choose from if specific: 
+banking, Astronomy, Architect, Consultancy, Economic, Medicine, Local government, marketing,Military, Tourism, technology, Agriculture
+,Education, communications, Accounting, Construction, Sport, transportation, commercial, other) if any job provided is not listed please choose others and then you will be asked to spefic
+your occupation and then proceed with providing the processing details (district, sector and the reason for request) and then confirm whether the provided information is true and then proceed to payment. if you are applying for your child, you will need to provide the processing details (district, sector and the reason for request) and the child id.  please know that the only available the reason for request the user can choose from are:
+work, bank, government services, insurance , embassy docyments, education and others on clicking others, the user
+will be required to specify the reason for the request. and whenever the user provide any reason which is not specific it will be considered as others . then proceed on clicking click then you will check the checkbox to confirm whether the provided information is true and then proceed to payment by clicking on pay.
+
+8. Certificate of replacement of National ID card. 
+This one is also found under identification section and then find certificate for replacement of National Identity card and then click on apply.
+you then need to  to provide the place of issuance of the first id being the district and sector, and then select the reason of the application
+(for the reason: choose from if specific: bank , work, government services, insurance , embassy docyments, education and others on clicking others, the user will be required to specify the reason for the request. and whenever the user provide any reason which is not specific it will be considered as others ) and then proceed on clicking click then you will check the checkbox to confirm whether the provided information is true and then proceed to payment by clicking on pay.
+
+9. Requesting for Sector Notary services:
+this services is found under the section called Notarization and Gazette services then select the various notary servies and click on it. Then from the dropdown select Sector notary services
+then click on apply, you will be asked to select the applicant type (options here are: citizen, company, cooperative, church , profession association) and number of copies per publication
+you will then be asked to select the document details the documents being (choose from:  Bank document, other document, minutes of the assembly, delcaration by legal representatives, authenication of any deeds, and authentication fo signatures
+, certification of the conforminty of the copy to the original, issuance of copies of any deed drawn, notarization of articles of association, 
+Notarization of any agreement, issuance of any other notarial deeds provided by the law) you will then be asked to provide the District and the corresponding sector. 
+
+10. Registration for driving test:
+
+This service is found under the section called Police and then find  registration for driving test. then select the services or type from (choose from:
+registration for driving test - provisional, computer-based, Registration for driving test -provisional,paper base, Registration for driving test(definitive)
+when the user choose registration for driving test - provisional, computer based, and click on apply, they will be then asked to provide the regristration details being
+Test language (choose from: English, Kinyarwanda,francais then select the district you will be presented with the examination centers and date and time are supposed to find one that works for you then click on next ))
+then you will need to check the checkbox to confirm whether the provided information is true and then proceed to payment by clicking on pay.
+

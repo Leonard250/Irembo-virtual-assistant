@@ -26,11 +26,12 @@ load_dotenv()
 LLM_API_KEY   = os.getenv("LLM_API_KEY")
 LLM_BASE_URL  = "https://ai-gateway.andrew.cmu.edu"
 MODEL         = "gpt-5.4-pro"
-BROWSER_MODEL    = "gpt-5.4-nano"
+BROWSER_MODEL    = "gemini-2.5-flash"
 
 async def test_rag():
     browser=Browser()
-    task="""1. https://irembo.gov.rw/home/citizen/all_services
+    task="""
+     1. https://irembo.gov.rw/home/citizen/all_services
      2. change language to english
      3. login with existing acount using phone number 0780465060 and password Nileo*01
      4. click on birth services and apply for a birth certificate for myself 

@@ -1,770 +1,3618 @@
 {
   "retrievers": [
     {
-      "name": "BM25",
-      "precision_at_3": 0.3889,
-      "recall_at_3": 0.5625,
-      "mrr": 0.6528,
-      "avg_latency_ms": 0.14,
-      "composite_score": 0.5201,
+      "name": "Hybrid BM25+Semantic (RRF)",
+      "hit_at_1": 0.6735,
+      "hit_at_2": 0.8163,
+      "hit_at_3": 0.9184,
+      "recall_at_1": 0.6224,
+      "recall_at_2": 0.7755,
+      "recall_at_3": 0.8571,
+      "avg_latency_ms": 0.78,
+      "composite_score": 0.7607,
       "per_query": [
         {
-          "query": "I want to apply for a birth certificate",
+          "query": "What birth services are available on Irembo?",
           "retrieved": [
             0,
-            5,
-            2
-          ],
-          "relevant": [
-            0,
             1,
-            2,
             3
           ],
-          "precision@3": 0.667,
-          "recall@3": 0.5,
-          "mrr": 1.0
-        },
-        {
-          "query": "How much does a birth certificate cost?",
-          "retrieved": [
-            0,
-            1,
-            2
-          ],
           "relevant": [
-            3,
-            4
+            0
           ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.77
         },
         {
-          "query": "I need a new national ID card",
+          "query": "how much i am supposed to pay for a birth record",
           "retrieved": [
-            5,
-            0,
+            9,
+            1,
             10
           ],
           "relevant": [
-            8,
-            5,
-            6,
-            7
+            9
           ],
-          "precision@3": 0.333,
-          "recall@3": 0.25,
-          "mrr": 1.0
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.7
         },
         {
-          "query": "My NID was stolen, how do I replace it?",
+          "query": "What reasons can I select when requesting a birth certificate?",
           "retrieved": [
-            25,
-            16,
-            27
+            1,
+            2,
+            5
           ],
           "relevant": [
-            8,
-            7
+            1
           ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.67
         },
         {
-          "query": "I want to renew my driving licence",
+          "query": "What do I fill in when applying for a birth certificate for myself?",
+          "retrieved": [
+            14,
+            2,
+            3
+          ],
+          "relevant": [
+            1,
+            3
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.5,
+          "latency_ms": 0.97
+        },
+        {
+          "query": "What is required when applying for a birth certificate for my child?",
+          "retrieved": [
+            2,
+            3,
+            15
+          ],
+          "relevant": [
+            2
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.87
+        },
+        {
+          "query": "What is the first question asked when applying for a birth record?",
+          "retrieved": [
+            11,
+            3,
+            9
+          ],
+          "relevant": [
+            11
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 1.07
+        },
+        {
+          "query": "What applicant details do I provide for a birth record for myself?",
+          "retrieved": [
+            4,
+            10,
+            15
+          ],
+          "relevant": [
+            4
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.73
+        },
+        {
+          "query": "I want to apply for a birth record but my father is deceased what should I provide?",
+          "retrieved": [
+            5,
+            11,
+            13
+          ],
+          "relevant": [
+            5
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 1.02
+        },
+        {
+          "query": "What do I enter for my mother while applying for my own birth record on irembo",
+          "retrieved": [
+            4,
+            0,
+            9
+          ],
+          "relevant": [
+            6
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.72
+        },
+        {
+          "query": "Who is allowed to be a witness in a birth record application?",
+          "retrieved": [
+            7,
+            5,
+            11
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.72
+        },
+        {
+          "query": "Can a parent of the applicant serve as a witness for a birth record?",
+          "retrieved": [
+            7,
+            10,
+            6
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.71
+        },
+        {
+          "query": "What information is collected for each witness in a birth record?",
+          "retrieved": [
+            7,
+            9,
+            13
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.72
+        },
+        {
+          "query": "What are the declarant details in a birth record application?",
+          "retrieved": [
+            8,
+            10,
+            11
+          ],
+          "relevant": [
+            8
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.65
+        },
+        {
+          "query": "What processing details are needed to complete a birth record application?",
+          "retrieved": [
+            10,
+            1,
+            11
+          ],
+          "relevant": [
+            9,
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.68
+        },
+        {
+          "query": "I want to apply for a birth record for my child, what do I need?",
+          "retrieved": [
+            11,
+            10,
+            2
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.68
+        },
+        {
+          "query": "What document types are accepted for a child when applying for a birth record?",
+          "retrieved": [
+            10,
+            2,
+            11
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.68
+        },
+        {
+          "query": "How long does it take to get a certificate of being single?",
           "retrieved": [
             12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.67
+        },
+        {
+          "query": "How much does a certificate of being single cost on Irembo?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.64
+        },
+        {
+          "query": "What steps do I follow to apply for a certificate of being single?",
+          "retrieved": [
+            13,
+            12,
+            14
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.69
+        },
+        {
+          "query": "What is the first step when applying for a certificate of being alive?",
+          "retrieved": [
+            15,
+            11,
+            14
+          ],
+          "relevant": [
+            16
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.67
+        },
+        {
+          "query": "What fields do I fill in for a certificate of being alive for myself?",
+          "retrieved": [
+            14,
+            15,
+            6
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.69
+        },
+        {
+          "query": "What extra field is required for a certificate of being alive for a child?",
+          "retrieved": [
+            2,
+            15,
+            14
+          ],
+          "relevant": [
+            15
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.7
+        },
+        {
+          "query": "How do I get a birth certificate on Irembo?",
+          "retrieved": [
+            0,
+            2,
+            3
+          ],
+          "relevant": [
+            3
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.62
+        },
+        {
+          "query": "how much does a certificate of being alive cost?",
+          "retrieved": [
+            15,
+            14,
+            12
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.62
+        },
+        {
+          "query": "I want to apply for a birth record, can my mom be my witness ",
+          "retrieved": [
+            7,
+            5,
+            11
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 1.89
+        },
+        {
+          "query": "What happens after I fill in my birth certificate application details?",
+          "retrieved": [
+            14,
+            11,
+            3
+          ],
+          "relevant": [
+            1
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 1.07
+        },
+        {
+          "query": "I selected Others as my reason for a birth certificate, what must I do next?",
+          "retrieved": [
+            1,
+            6,
+            15
+          ],
+          "relevant": [
+            1
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.83
+        },
+        {
+          "query": "which district and sector for my mom, I provide If I am applying for my own birth record but my mom lives abroad",
+          "retrieved": [
+            5,
+            6,
+            1
+          ],
+          "relevant": [
+            6
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.96
+        },
+        {
+          "query": "Does applying for a birth certificate for myself require different info than for a child?",
+          "retrieved": [
+            2,
+            15,
+            3
+          ],
+          "relevant": [
+            1,
+            3
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.5,
+          "latency_ms": 0.75
+        },
+        {
+          "query": "how long does it take to get the certificate of being alive?",
+          "retrieved": [
+            15,
+            14,
+            12
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.66
+        },
+        {
+          "query": "how many witness are required while applying for a birth record?",
+          "retrieved": [
+            7,
+            2,
+            11
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.69
+        },
+        {
+          "query": "My father passed away. Can I still apply for a birth record?",
+          "retrieved": [
+            5,
             11,
             9
           ],
           "relevant": [
+            5
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.67
+        },
+        {
+          "query": "How many witnesses do I need for a birth record application?",
+          "retrieved": [
+            7,
+            10,
+            11
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.64
+        },
+        {
+          "query": "What is the minimum age for a witness in a birth record application?",
+          "retrieved": [
+            2,
+            7,
+            15
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.73
+        },
+        {
+          "query": "Does a witness need to give consent before being listed in a birth record?",
+          "retrieved": [
+            7,
+            15,
+            14
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.67
+        },
+        {
+          "query": "What phone number is collected in a birth record application?",
+          "retrieved": [
+            8,
+            10,
+            7
+          ],
+          "relevant": [
+            8,
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 1.0,
+          "latency_ms": 0.67
+        },
+        {
+          "query": "Who fills in the declarant section of a birth record?",
+          "retrieved": [
+            8,
+            15,
+            9
+          ],
+          "relevant": [
+            8
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.65
+        },
+        {
+          "query": "When applying for a birth record for my child, are parent details filled automatically?",
+          "retrieved": [
+            10,
             11,
-            12
+            2
           ],
-          "precision@3": 0.667,
+          "relevant": [
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
           "recall@3": 1.0,
-          "mrr": 1.0
+          "latency_ms": 0.71
         },
         {
-          "query": "How do I get a marriage certificate?",
+          "query": "What is NN in the context of a birth record application for a child?",
           "retrieved": [
-            13,
-            14,
+            10,
+            2,
             15
           ],
           "relevant": [
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.77
+        },
+        {
+          "query": "After choosing myself or my child on the birth record screen, what comes next?",
+          "retrieved": [
+            11,
+            3,
+            10
+          ],
+          "relevant": [
+            10,
+            4
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.5,
+          "latency_ms": 0.71
+        },
+        {
+          "query": "I need proof that I am not married. What service do I use?",
+          "retrieved": [
+            7,
             13,
+            1
+          ],
+          "relevant": [
+            12,
+            13
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.7
+        },
+        {
+          "query": "What is the price of the certificate of being single?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.67
+        },
+        {
+          "query": "How quickly can I get a certificate of being single?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.7
+        },
+        {
+          "query": "What processing office details are needed for the certificate of being single?",
+          "retrieved": [
+            13,
+            12,
+            15
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.98
+        },
+        {
+          "query": "After filling in my details for the certificate of being single, what do I do?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.82
+        },
+        {
+          "query": "I need to prove I am alive for a government procedure. What do I apply for?",
+          "retrieved": [
+            15,
+            14,
+            11
+          ],
+          "relevant": [
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.73
+        },
+        {
+          "query": "Can I apply for a certificate of being alive for my child on Irembo?",
+          "retrieved": [
+            15,
+            14,
+            11
+          ],
+          "relevant": [
+            16,
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 1.0
+        },
+        {
+          "query": "What processing details are required for a certificate of being alive?",
+          "retrieved": [
+            15,
+            14,
+            2
+          ],
+          "relevant": [
             14,
             15
           ],
-          "precision@3": 1.0,
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 1.0,
           "recall@3": 1.0,
-          "mrr": 1.0
+          "latency_ms": 0.8
         },
         {
-          "query": "I forgot my Irembo password",
+          "query": "What is the difference between applying for a certificate of being alive for myself versus my child?",
           "retrieved": [
-            18,
-            29,
-            17
+            15,
+            14,
+            2
           ],
           "relevant": [
-            18
+            14,
+            15
           ],
-          "precision@3": 0.333,
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 1.0,
           "recall@3": 1.0,
-          "mrr": 1.0
-        },
-        {
-          "query": "How do I pay on Irembo?",
-          "retrieved": [
-            25,
-            27,
-            12
-          ],
-          "relevant": [
-            19
-          ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
-        },
-        {
-          "query": "My OTP expired what do I do",
-          "retrieved": [
-            25,
-            29,
-            18
-          ],
-          "relevant": [
-            29,
-            30
-          ],
-          "precision@3": 0.333,
-          "recall@3": 0.5,
-          "mrr": 0.5
-        },
-        {
-          "query": "I need a visa to visit Rwanda",
-          "retrieved": [
-            25,
-            24,
-            27
-          ],
-          "relevant": [
-            24,
-            25
-          ],
-          "precision@3": 0.667,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        },
-        {
-          "query": "How do I register my business in Rwanda?",
-          "retrieved": [
-            17,
-            25,
-            27
-          ],
-          "relevant": [
-            27,
-            28
-          ],
-          "precision@3": 0.333,
-          "recall@3": 0.5,
-          "mrr": 0.333
-        },
-        {
-          "query": "What is the Irembo support number?",
-          "retrieved": [
-            21,
-            30,
-            17
-          ],
-          "relevant": [
-            21
-          ],
-          "precision@3": 0.333,
-          "recall@3": 1.0,
-          "mrr": 1.0
+          "latency_ms": 1.12
         }
       ]
     },
     {
       "name": "Semantic (TF-IDF cosine)",
-      "precision_at_3": 0.3889,
-      "recall_at_3": 0.5625,
-      "mrr": 0.6528,
-      "avg_latency_ms": 1.12,
-      "composite_score": 0.5201,
+      "hit_at_1": 0.6327,
+      "hit_at_2": 0.8367,
+      "hit_at_3": 0.9184,
+      "recall_at_1": 0.5714,
+      "recall_at_2": 0.7959,
+      "recall_at_3": 0.8673,
+      "avg_latency_ms": 0.71,
+      "composite_score": 0.7393,
       "per_query": [
         {
-          "query": "I want to apply for a birth certificate",
+          "query": "What birth services are available on Irembo?",
           "retrieved": [
             0,
-            5,
-            2
-          ],
-          "relevant": [
-            0,
             1,
-            2,
             3
           ],
-          "precision@3": 0.667,
-          "recall@3": 0.5,
-          "mrr": 1.0
-        },
-        {
-          "query": "How much does a birth certificate cost?",
-          "retrieved": [
-            0,
-            1,
-            2
-          ],
           "relevant": [
-            3,
-            4
-          ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
-        },
-        {
-          "query": "I need a new national ID card",
-          "retrieved": [
-            5,
-            0,
-            26
-          ],
-          "relevant": [
-            8,
-            5,
-            6,
-            7
-          ],
-          "precision@3": 0.333,
-          "recall@3": 0.25,
-          "mrr": 1.0
-        },
-        {
-          "query": "My NID was stolen, how do I replace it?",
-          "retrieved": [
-            25,
-            16,
-            28
-          ],
-          "relevant": [
-            8,
-            7
-          ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
-        },
-        {
-          "query": "I want to renew my driving licence",
-          "retrieved": [
-            12,
-            11,
-            9
-          ],
-          "relevant": [
-            11,
-            12
-          ],
-          "precision@3": 0.667,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        },
-        {
-          "query": "How do I get a marriage certificate?",
-          "retrieved": [
-            13,
-            14,
-            15
-          ],
-          "relevant": [
-            13,
-            14,
-            15
-          ],
-          "precision@3": 1.0,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        },
-        {
-          "query": "I forgot my Irembo password",
-          "retrieved": [
-            18,
-            29,
-            17
-          ],
-          "relevant": [
-            18
-          ],
-          "precision@3": 0.333,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        },
-        {
-          "query": "How do I pay on Irembo?",
-          "retrieved": [
-            25,
-            12,
-            9
-          ],
-          "relevant": [
-            19
-          ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
-        },
-        {
-          "query": "My OTP expired what do I do",
-          "retrieved": [
-            25,
-            29,
-            18
-          ],
-          "relevant": [
-            29,
-            30
-          ],
-          "precision@3": 0.333,
-          "recall@3": 0.5,
-          "mrr": 0.5
-        },
-        {
-          "query": "I need a visa to visit Rwanda",
-          "retrieved": [
-            25,
-            24,
             0
           ],
-          "relevant": [
-            24,
-            25
-          ],
-          "precision@3": 0.667,
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
           "recall@3": 1.0,
-          "mrr": 1.0
+          "latency_ms": 2.95
         },
         {
-          "query": "How do I register my business in Rwanda?",
-          "retrieved": [
-            17,
-            25,
-            28
-          ],
-          "relevant": [
-            27,
-            28
-          ],
-          "precision@3": 0.333,
-          "recall@3": 0.5,
-          "mrr": 0.333
-        },
-        {
-          "query": "What is the Irembo support number?",
-          "retrieved": [
-            21,
-            30,
-            10
-          ],
-          "relevant": [
-            21
-          ],
-          "precision@3": 0.333,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        }
-      ]
-    },
-    {
-      "name": "Hybrid BM25+Semantic (RRF)",
-      "precision_at_3": 0.3889,
-      "recall_at_3": 0.5625,
-      "mrr": 0.6528,
-      "avg_latency_ms": 1.04,
-      "composite_score": 0.5201,
-      "per_query": [
-        {
-          "query": "I want to apply for a birth certificate",
-          "retrieved": [
-            0,
-            5,
-            2
-          ],
-          "relevant": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "precision@3": 0.667,
-          "recall@3": 0.5,
-          "mrr": 1.0
-        },
-        {
-          "query": "How much does a birth certificate cost?",
-          "retrieved": [
-            0,
-            1,
-            2
-          ],
-          "relevant": [
-            3,
-            4
-          ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
-        },
-        {
-          "query": "I need a new national ID card",
-          "retrieved": [
-            5,
-            0,
-            10
-          ],
-          "relevant": [
-            8,
-            5,
-            6,
-            7
-          ],
-          "precision@3": 0.333,
-          "recall@3": 0.25,
-          "mrr": 1.0
-        },
-        {
-          "query": "My NID was stolen, how do I replace it?",
-          "retrieved": [
-            25,
-            16,
-            27
-          ],
-          "relevant": [
-            8,
-            7
-          ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
-        },
-        {
-          "query": "I want to renew my driving licence",
-          "retrieved": [
-            12,
-            11,
-            9
-          ],
-          "relevant": [
-            11,
-            12
-          ],
-          "precision@3": 0.667,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        },
-        {
-          "query": "How do I get a marriage certificate?",
-          "retrieved": [
-            13,
-            14,
-            15
-          ],
-          "relevant": [
-            13,
-            14,
-            15
-          ],
-          "precision@3": 1.0,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        },
-        {
-          "query": "I forgot my Irembo password",
-          "retrieved": [
-            18,
-            29,
-            17
-          ],
-          "relevant": [
-            18
-          ],
-          "precision@3": 0.333,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        },
-        {
-          "query": "How do I pay on Irembo?",
-          "retrieved": [
-            25,
-            12,
-            27
-          ],
-          "relevant": [
-            19
-          ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
-        },
-        {
-          "query": "My OTP expired what do I do",
-          "retrieved": [
-            25,
-            29,
-            18
-          ],
-          "relevant": [
-            29,
-            30
-          ],
-          "precision@3": 0.333,
-          "recall@3": 0.5,
-          "mrr": 0.5
-        },
-        {
-          "query": "I need a visa to visit Rwanda",
-          "retrieved": [
-            25,
-            24,
-            0
-          ],
-          "relevant": [
-            24,
-            25
-          ],
-          "precision@3": 0.667,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        },
-        {
-          "query": "How do I register my business in Rwanda?",
-          "retrieved": [
-            17,
-            25,
-            27
-          ],
-          "relevant": [
-            27,
-            28
-          ],
-          "precision@3": 0.333,
-          "recall@3": 0.5,
-          "mrr": 0.333
-        },
-        {
-          "query": "What is the Irembo support number?",
-          "retrieved": [
-            21,
-            30,
-            17
-          ],
-          "relevant": [
-            21
-          ],
-          "precision@3": 0.333,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        }
-      ]
-    },
-    {
-      "name": "Keyword (TF-IDF count)",
-      "precision_at_3": 0.3611,
-      "recall_at_3": 0.5347,
-      "mrr": 0.5694,
-      "avg_latency_ms": 0.51,
-      "composite_score": 0.4757,
-      "per_query": [
-        {
-          "query": "I want to apply for a birth certificate",
-          "retrieved": [
-            0,
-            9,
-            2
-          ],
-          "relevant": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "precision@3": 0.667,
-          "recall@3": 0.5,
-          "mrr": 1.0
-        },
-        {
-          "query": "How much does a birth certificate cost?",
+          "query": "how much i am supposed to pay for a birth record",
           "retrieved": [
             9,
             0,
             1
           ],
           "relevant": [
+            9
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 1.1
+        },
+        {
+          "query": "What reasons can I select when requesting a birth certificate?",
+          "retrieved": [
             3,
-            4
-          ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
-        },
-        {
-          "query": "I need a new national ID card",
-          "retrieved": [
-            9,
-            26,
-            6
-          ],
-          "relevant": [
-            8,
-            5,
-            6,
-            7
-          ],
-          "precision@3": 0.333,
-          "recall@3": 0.25,
-          "mrr": 0.333
-        },
-        {
-          "query": "My NID was stolen, how do I replace it?",
-          "retrieved": [
-            25,
-            16,
-            27
-          ],
-          "relevant": [
-            8,
-            7
-          ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
-        },
-        {
-          "query": "I want to renew my driving licence",
-          "retrieved": [
-            12,
-            11,
-            30
-          ],
-          "relevant": [
-            11,
-            12
-          ],
-          "precision@3": 0.667,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        },
-        {
-          "query": "How do I get a marriage certificate?",
-          "retrieved": [
-            9,
-            13,
-            15
-          ],
-          "relevant": [
-            13,
-            14,
-            15
-          ],
-          "precision@3": 0.667,
-          "recall@3": 0.667,
-          "mrr": 0.5
-        },
-        {
-          "query": "I forgot my Irembo password",
-          "retrieved": [
-            18,
-            27,
-            29
-          ],
-          "relevant": [
-            18
-          ],
-          "precision@3": 0.333,
-          "recall@3": 1.0,
-          "mrr": 1.0
-        },
-        {
-          "query": "How do I pay on Irembo?",
-          "retrieved": [
-            12,
-            23,
-            27
-          ],
-          "relevant": [
-            19
-          ],
-          "precision@3": 0.0,
-          "recall@3": 0.0,
-          "mrr": 0.0
-        },
-        {
-          "query": "My OTP expired what do I do",
-          "retrieved": [
-            29,
-            25,
-            18
-          ],
-          "relevant": [
-            29,
-            30
-          ],
-          "precision@3": 0.333,
-          "recall@3": 0.5,
-          "mrr": 1.0
-        },
-        {
-          "query": "I need a visa to visit Rwanda",
-          "retrieved": [
-            25,
-            9,
+            1,
             0
           ],
           "relevant": [
-            24,
-            25
+            1
           ],
-          "precision@3": 0.333,
-          "recall@3": 0.5,
-          "mrr": 1.0
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.79
         },
         {
-          "query": "How do I register my business in Rwanda?",
+          "query": "What do I fill in when applying for a birth certificate for myself?",
           "retrieved": [
-            25,
-            27,
-            28
+            14,
+            2,
+            3
           ],
           "relevant": [
-            27,
-            28
+            1,
+            3
           ],
-          "precision@3": 0.667,
-          "recall@3": 1.0,
-          "mrr": 0.5
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.5,
+          "latency_ms": 0.78
         },
         {
-          "query": "What is the Irembo support number?",
+          "query": "What is required when applying for a birth certificate for my child?",
+          "retrieved": [
+            2,
+            3,
+            9
+          ],
+          "relevant": [
+            2
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 1.36
+        },
+        {
+          "query": "What is the first question asked when applying for a birth record?",
+          "retrieved": [
+            11,
+            9,
+            3
+          ],
+          "relevant": [
+            11
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.82
+        },
+        {
+          "query": "What applicant details do I provide for a birth record for myself?",
+          "retrieved": [
+            4,
+            9,
+            10
+          ],
+          "relevant": [
+            4
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.59
+        },
+        {
+          "query": "I want to apply for a birth record but my father is deceased what should I provide?",
+          "retrieved": [
+            5,
+            9,
+            11
+          ],
+          "relevant": [
+            5
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.5
+        },
+        {
+          "query": "What do I enter for my mother while applying for my own birth record on irembo",
+          "retrieved": [
+            4,
+            0,
+            9
+          ],
+          "relevant": [
+            6
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.53
+        },
+        {
+          "query": "Who is allowed to be a witness in a birth record application?",
+          "retrieved": [
+            7,
+            5,
+            11
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.57
+        },
+        {
+          "query": "Can a parent of the applicant serve as a witness for a birth record?",
+          "retrieved": [
+            7,
+            9,
+            6
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.72
+        },
+        {
+          "query": "What information is collected for each witness in a birth record?",
+          "retrieved": [
+            7,
+            9,
+            13
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.92
+        },
+        {
+          "query": "What are the declarant details in a birth record application?",
+          "retrieved": [
+            8,
+            11,
+            10
+          ],
+          "relevant": [
+            8
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.58
+        },
+        {
+          "query": "What processing details are needed to complete a birth record application?",
           "retrieved": [
             10,
-            21,
-            30
+            1,
+            9
           ],
           "relevant": [
-            21
+            9,
+            10
           ],
-          "precision@3": 0.333,
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
           "recall@3": 1.0,
-          "mrr": 0.5
+          "latency_ms": 0.56
+        },
+        {
+          "query": "I want to apply for a birth record for my child, what do I need?",
+          "retrieved": [
+            11,
+            9,
+            10
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.6
+        },
+        {
+          "query": "What document types are accepted for a child when applying for a birth record?",
+          "retrieved": [
+            10,
+            2,
+            11
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.53
+        },
+        {
+          "query": "How long does it take to get a certificate of being single?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.48
+        },
+        {
+          "query": "How much does a certificate of being single cost on Irembo?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.47
+        },
+        {
+          "query": "What steps do I follow to apply for a certificate of being single?",
+          "retrieved": [
+            13,
+            12,
+            14
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.49
+        },
+        {
+          "query": "What is the first step when applying for a certificate of being alive?",
+          "retrieved": [
+            15,
+            14,
+            3
+          ],
+          "relevant": [
+            16
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.58
+        },
+        {
+          "query": "What fields do I fill in for a certificate of being alive for myself?",
+          "retrieved": [
+            14,
+            15,
+            12
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.48
+        },
+        {
+          "query": "What extra field is required for a certificate of being alive for a child?",
+          "retrieved": [
+            2,
+            15,
+            14
+          ],
+          "relevant": [
+            15
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.51
+        },
+        {
+          "query": "How do I get a birth certificate on Irembo?",
+          "retrieved": [
+            0,
+            3,
+            2
+          ],
+          "relevant": [
+            3
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 1.36
+        },
+        {
+          "query": "how much does a certificate of being alive cost?",
+          "retrieved": [
+            15,
+            14,
+            12
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 1.04
+        },
+        {
+          "query": "I want to apply for a birth record, can my mom be my witness ",
+          "retrieved": [
+            7,
+            9,
+            5
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 1.18
+        },
+        {
+          "query": "What happens after I fill in my birth certificate application details?",
+          "retrieved": [
+            14,
+            3,
+            11
+          ],
+          "relevant": [
+            1
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.82
+        },
+        {
+          "query": "I selected Others as my reason for a birth certificate, what must I do next?",
+          "retrieved": [
+            1,
+            3,
+            9
+          ],
+          "relevant": [
+            1
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.84
+        },
+        {
+          "query": "which district and sector for my mom, I provide If I am applying for my own birth record but my mom lives abroad",
+          "retrieved": [
+            5,
+            6,
+            9
+          ],
+          "relevant": [
+            6
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.62
+        },
+        {
+          "query": "Does applying for a birth certificate for myself require different info than for a child?",
+          "retrieved": [
+            2,
+            3,
+            15
+          ],
+          "relevant": [
+            1,
+            3
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.54
+        },
+        {
+          "query": "how long does it take to get the certificate of being alive?",
+          "retrieved": [
+            15,
+            14,
+            12
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.59
+        },
+        {
+          "query": "how many witness are required while applying for a birth record?",
+          "retrieved": [
+            7,
+            9,
+            11
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.75
+        },
+        {
+          "query": "My father passed away. Can I still apply for a birth record?",
+          "retrieved": [
+            9,
+            5,
+            11
+          ],
+          "relevant": [
+            5
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.84
+        },
+        {
+          "query": "How many witnesses do I need for a birth record application?",
+          "retrieved": [
+            9,
+            7,
+            11
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.72
+        },
+        {
+          "query": "What is the minimum age for a witness in a birth record application?",
+          "retrieved": [
+            2,
+            7,
+            11
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.59
+        },
+        {
+          "query": "Does a witness need to give consent before being listed in a birth record?",
+          "retrieved": [
+            7,
+            15,
+            0
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.64
+        },
+        {
+          "query": "What phone number is collected in a birth record application?",
+          "retrieved": [
+            8,
+            7,
+            11
+          ],
+          "relevant": [
+            8,
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.54
+        },
+        {
+          "query": "Who fills in the declarant section of a birth record?",
+          "retrieved": [
+            8,
+            9,
+            6
+          ],
+          "relevant": [
+            8
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.49
+        },
+        {
+          "query": "When applying for a birth record for my child, are parent details filled automatically?",
+          "retrieved": [
+            10,
+            9,
+            4
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.48
+        },
+        {
+          "query": "What is NN in the context of a birth record application for a child?",
+          "retrieved": [
+            10,
+            15,
+            2
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.48
+        },
+        {
+          "query": "After choosing myself or my child on the birth record screen, what comes next?",
+          "retrieved": [
+            11,
+            3,
+            10
+          ],
+          "relevant": [
+            10,
+            4
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.5,
+          "latency_ms": 0.49
+        },
+        {
+          "query": "I need proof that I am not married. What service do I use?",
+          "retrieved": [
+            13,
+            7,
+            1
+          ],
+          "relevant": [
+            12,
+            13
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.52
+        },
+        {
+          "query": "What is the price of the certificate of being single?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.47
+        },
+        {
+          "query": "How quickly can I get a certificate of being single?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.49
+        },
+        {
+          "query": "What processing office details are needed for the certificate of being single?",
+          "retrieved": [
+            13,
+            12,
+            15
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.55
+        },
+        {
+          "query": "After filling in my details for the certificate of being single, what do I do?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.54
+        },
+        {
+          "query": "I need to prove I am alive for a government procedure. What do I apply for?",
+          "retrieved": [
+            15,
+            14,
+            11
+          ],
+          "relevant": [
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.55
+        },
+        {
+          "query": "Can I apply for a certificate of being alive for my child on Irembo?",
+          "retrieved": [
+            15,
+            14,
+            13
+          ],
+          "relevant": [
+            16,
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.5
+        },
+        {
+          "query": "What processing details are required for a certificate of being alive?",
+          "retrieved": [
+            15,
+            14,
+            12
+          ],
+          "relevant": [
+            14,
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.47
+        },
+        {
+          "query": "What is the difference between applying for a certificate of being alive for myself versus my child?",
+          "retrieved": [
+            15,
+            14,
+            2
+          ],
+          "relevant": [
+            14,
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.62
+        }
+      ]
+    },
+    {
+      "name": "BM25",
+      "hit_at_1": 0.6531,
+      "hit_at_2": 0.7347,
+      "hit_at_3": 0.8163,
+      "recall_at_1": 0.602,
+      "recall_at_2": 0.6837,
+      "recall_at_3": 0.7653,
+      "avg_latency_ms": 0.12,
+      "composite_score": 0.7061,
+      "per_query": [
+        {
+          "query": "What birth services are available on Irembo?",
+          "retrieved": [
+            0,
+            1,
+            3
+          ],
+          "relevant": [
+            0
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.3
+        },
+        {
+          "query": "how much i am supposed to pay for a birth record",
+          "retrieved": [
+            2,
+            10,
+            1
+          ],
+          "relevant": [
+            9
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.13
+        },
+        {
+          "query": "What reasons can I select when requesting a birth certificate?",
+          "retrieved": [
+            1,
+            2,
+            5
+          ],
+          "relevant": [
+            1
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.1
+        },
+        {
+          "query": "What do I fill in when applying for a birth certificate for myself?",
+          "retrieved": [
+            14,
+            10,
+            15
+          ],
+          "relevant": [
+            1,
+            3
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.12
+        },
+        {
+          "query": "What is required when applying for a birth certificate for my child?",
+          "retrieved": [
+            2,
+            15,
+            10
+          ],
+          "relevant": [
+            2
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.11
+        },
+        {
+          "query": "What is the first question asked when applying for a birth record?",
+          "retrieved": [
+            11,
+            3,
+            2
+          ],
+          "relevant": [
+            11
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.11
+        },
+        {
+          "query": "What applicant details do I provide for a birth record for myself?",
+          "retrieved": [
+            4,
+            15,
+            10
+          ],
+          "relevant": [
+            4
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.11
+        },
+        {
+          "query": "I want to apply for a birth record but my father is deceased what should I provide?",
+          "retrieved": [
+            5,
+            11,
+            2
+          ],
+          "relevant": [
+            5
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.16
+        },
+        {
+          "query": "What do I enter for my mother while applying for my own birth record on irembo",
+          "retrieved": [
+            4,
+            0,
+            1
+          ],
+          "relevant": [
+            6
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "Who is allowed to be a witness in a birth record application?",
+          "retrieved": [
+            7,
+            2,
+            15
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.11
+        },
+        {
+          "query": "Can a parent of the applicant serve as a witness for a birth record?",
+          "retrieved": [
+            10,
+            2,
+            7
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.13
+        },
+        {
+          "query": "What information is collected for each witness in a birth record?",
+          "retrieved": [
+            7,
+            9,
+            2
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.1
+        },
+        {
+          "query": "What are the declarant details in a birth record application?",
+          "retrieved": [
+            8,
+            10,
+            11
+          ],
+          "relevant": [
+            8
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.1
+        },
+        {
+          "query": "What processing details are needed to complete a birth record application?",
+          "retrieved": [
+            10,
+            1,
+            11
+          ],
+          "relevant": [
+            9,
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.12
+        },
+        {
+          "query": "I want to apply for a birth record for my child, what do I need?",
+          "retrieved": [
+            11,
+            2,
+            10
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "What document types are accepted for a child when applying for a birth record?",
+          "retrieved": [
+            10,
+            2,
+            15
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.13
+        },
+        {
+          "query": "How long does it take to get a certificate of being single?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.11
+        },
+        {
+          "query": "How much does a certificate of being single cost on Irembo?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.1
+        },
+        {
+          "query": "What steps do I follow to apply for a certificate of being single?",
+          "retrieved": [
+            13,
+            12,
+            15
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.12
+        },
+        {
+          "query": "What is the first step when applying for a certificate of being alive?",
+          "retrieved": [
+            15,
+            11,
+            3
+          ],
+          "relevant": [
+            16
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.12
+        },
+        {
+          "query": "What fields do I fill in for a certificate of being alive for myself?",
+          "retrieved": [
+            14,
+            15,
+            10
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.13
+        },
+        {
+          "query": "What extra field is required for a certificate of being alive for a child?",
+          "retrieved": [
+            2,
+            15,
+            14
+          ],
+          "relevant": [
+            15
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.13
+        },
+        {
+          "query": "How do I get a birth certificate on Irembo?",
+          "retrieved": [
+            0,
+            2,
+            10
+          ],
+          "relevant": [
+            3
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.08
+        },
+        {
+          "query": "how much does a certificate of being alive cost?",
+          "retrieved": [
+            15,
+            14,
+            2
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.08
+        },
+        {
+          "query": "I want to apply for a birth record, can my mom be my witness ",
+          "retrieved": [
+            7,
+            5,
+            11
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.13
+        },
+        {
+          "query": "What happens after I fill in my birth certificate application details?",
+          "retrieved": [
+            11,
+            14,
+            10
+          ],
+          "relevant": [
+            1
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.1
+        },
+        {
+          "query": "I selected Others as my reason for a birth certificate, what must I do next?",
+          "retrieved": [
+            1,
+            6,
+            7
+          ],
+          "relevant": [
+            1
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "which district and sector for my mom, I provide If I am applying for my own birth record but my mom lives abroad",
+          "retrieved": [
+            6,
+            5,
+            8
+          ],
+          "relevant": [
+            6
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.21
+        },
+        {
+          "query": "Does applying for a birth certificate for myself require different info than for a child?",
+          "retrieved": [
+            2,
+            15,
+            10
+          ],
+          "relevant": [
+            1,
+            3
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "how long does it take to get the certificate of being alive?",
+          "retrieved": [
+            15,
+            14,
+            12
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.11
+        },
+        {
+          "query": "how many witness are required while applying for a birth record?",
+          "retrieved": [
+            7,
+            2,
+            10
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.1
+        },
+        {
+          "query": "My father passed away. Can I still apply for a birth record?",
+          "retrieved": [
+            5,
+            11,
+            2
+          ],
+          "relevant": [
+            5
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.11
+        },
+        {
+          "query": "How many witnesses do I need for a birth record application?",
+          "retrieved": [
+            7,
+            10,
+            11
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.1
+        },
+        {
+          "query": "What is the minimum age for a witness in a birth record application?",
+          "retrieved": [
+            2,
+            15,
+            10
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.12
+        },
+        {
+          "query": "Does a witness need to give consent before being listed in a birth record?",
+          "retrieved": [
+            7,
+            15,
+            2
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.13
+        },
+        {
+          "query": "What phone number is collected in a birth record application?",
+          "retrieved": [
+            8,
+            2,
+            10
+          ],
+          "relevant": [
+            8,
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.1
+        },
+        {
+          "query": "Who fills in the declarant section of a birth record?",
+          "retrieved": [
+            8,
+            15,
+            2
+          ],
+          "relevant": [
+            8
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.09
+        },
+        {
+          "query": "When applying for a birth record for my child, are parent details filled automatically?",
+          "retrieved": [
+            10,
+            2,
+            11
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.13
+        },
+        {
+          "query": "What is NN in the context of a birth record application for a child?",
+          "retrieved": [
+            10,
+            2,
+            15
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.13
+        },
+        {
+          "query": "After choosing myself or my child on the birth record screen, what comes next?",
+          "retrieved": [
+            11,
+            3,
+            10
+          ],
+          "relevant": [
+            10,
+            4
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.5,
+          "latency_ms": 0.13
+        },
+        {
+          "query": "I need proof that I am not married. What service do I use?",
+          "retrieved": [
+            7,
+            13,
+            1
+          ],
+          "relevant": [
+            12,
+            13
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.12
+        },
+        {
+          "query": "What is the price of the certificate of being single?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.09
+        },
+        {
+          "query": "How quickly can I get a certificate of being single?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.09
+        },
+        {
+          "query": "What processing office details are needed for the certificate of being single?",
+          "retrieved": [
+            13,
+            12,
+            15
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.11
+        },
+        {
+          "query": "After filling in my details for the certificate of being single, what do I do?",
+          "retrieved": [
+            12,
+            13,
+            15
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "I need to prove I am alive for a government procedure. What do I apply for?",
+          "retrieved": [
+            15,
+            14,
+            11
+          ],
+          "relevant": [
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "Can I apply for a certificate of being alive for my child on Irembo?",
+          "retrieved": [
+            15,
+            14,
+            11
+          ],
+          "relevant": [
+            16,
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.13
+        },
+        {
+          "query": "What processing details are required for a certificate of being alive?",
+          "retrieved": [
+            15,
+            2,
+            14
+          ],
+          "relevant": [
+            14,
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 1.0,
+          "latency_ms": 0.1
+        },
+        {
+          "query": "What is the difference between applying for a certificate of being alive for myself versus my child?",
+          "retrieved": [
+            15,
+            14,
+            2
+          ],
+          "relevant": [
+            14,
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.15
+        }
+      ]
+    },
+    {
+      "name": "Keyword (TF-IDF count)",
+      "hit_at_1": 0.3878,
+      "hit_at_2": 0.5102,
+      "hit_at_3": 0.551,
+      "recall_at_1": 0.3265,
+      "recall_at_2": 0.4388,
+      "recall_at_3": 0.4898,
+      "avg_latency_ms": 0.18,
+      "composite_score": 0.4367,
+      "per_query": [
+        {
+          "query": "What birth services are available on Irembo?",
+          "retrieved": [
+            0,
+            3,
+            11
+          ],
+          "relevant": [
+            0
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.2
+        },
+        {
+          "query": "how much i am supposed to pay for a birth record",
+          "retrieved": [
+            0,
+            3,
+            11
+          ],
+          "relevant": [
+            9
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.32
+        },
+        {
+          "query": "What reasons can I select when requesting a birth certificate?",
+          "retrieved": [
+            0,
+            3,
+            2
+          ],
+          "relevant": [
+            1
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.3
+        },
+        {
+          "query": "What do I fill in when applying for a birth certificate for myself?",
+          "retrieved": [
+            3,
+            2,
+            14
+          ],
+          "relevant": [
+            1,
+            3
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.34
+        },
+        {
+          "query": "What is required when applying for a birth certificate for my child?",
+          "retrieved": [
+            2,
+            3,
+            11
+          ],
+          "relevant": [
+            2
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.2
+        },
+        {
+          "query": "What is the first question asked when applying for a birth record?",
+          "retrieved": [
+            11,
+            2,
+            3
+          ],
+          "relevant": [
+            11
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.19
+        },
+        {
+          "query": "What applicant details do I provide for a birth record for myself?",
+          "retrieved": [
+            4,
+            8,
+            0
+          ],
+          "relevant": [
+            4
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.18
+        },
+        {
+          "query": "I want to apply for a birth record but my father is deceased what should I provide?",
+          "retrieved": [
+            0,
+            11,
+            2
+          ],
+          "relevant": [
+            5
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.16
+        },
+        {
+          "query": "What do I enter for my mother while applying for my own birth record on irembo",
+          "retrieved": [
+            0,
+            4,
+            11
+          ],
+          "relevant": [
+            6
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.16
+        },
+        {
+          "query": "Who is allowed to be a witness in a birth record application?",
+          "retrieved": [
+            0,
+            7,
+            11
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.33
+        },
+        {
+          "query": "Can a parent of the applicant serve as a witness for a birth record?",
+          "retrieved": [
+            2,
+            9,
+            15
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.16
+        },
+        {
+          "query": "What information is collected for each witness in a birth record?",
+          "retrieved": [
+            2,
+            9,
+            11
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.2
+        },
+        {
+          "query": "What are the declarant details in a birth record application?",
+          "retrieved": [
+            8,
+            2,
+            10
+          ],
+          "relevant": [
+            8
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.19
+        },
+        {
+          "query": "What processing details are needed to complete a birth record application?",
+          "retrieved": [
+            0,
+            9,
+            10
+          ],
+          "relevant": [
+            9,
+            10
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.5,
+          "recall@3": 1.0,
+          "latency_ms": 0.48
+        },
+        {
+          "query": "I want to apply for a birth record for my child, what do I need?",
+          "retrieved": [
+            0,
+            11,
+            2
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.18
+        },
+        {
+          "query": "What document types are accepted for a child when applying for a birth record?",
+          "retrieved": [
+            11,
+            4,
+            8
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.18
+        },
+        {
+          "query": "How long does it take to get a certificate of being single?",
+          "retrieved": [
+            12,
+            15,
+            3
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.17
+        },
+        {
+          "query": "How much does a certificate of being single cost on Irembo?",
+          "retrieved": [
+            12,
+            15,
+            14
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.17
+        },
+        {
+          "query": "What steps do I follow to apply for a certificate of being single?",
+          "retrieved": [
+            15,
+            14,
+            3
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "What is the first step when applying for a certificate of being alive?",
+          "retrieved": [
+            15,
+            2,
+            3
+          ],
+          "relevant": [
+            16
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "What fields do I fill in for a certificate of being alive for myself?",
+          "retrieved": [
+            14,
+            15,
+            3
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "What extra field is required for a certificate of being alive for a child?",
+          "retrieved": [
+            2,
+            15,
+            14
+          ],
+          "relevant": [
+            15
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "How do I get a birth certificate on Irembo?",
+          "retrieved": [
+            0,
+            3,
+            2
+          ],
+          "relevant": [
+            3
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "how much does a certificate of being alive cost?",
+          "retrieved": [
+            15,
+            12,
+            14
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "I want to apply for a birth record, can my mom be my witness ",
+          "retrieved": [
+            0,
+            11,
+            7
+          ],
+          "relevant": [
+            14
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.16
+        },
+        {
+          "query": "What happens after I fill in my birth certificate application details?",
+          "retrieved": [
+            3,
+            0,
+            14
+          ],
+          "relevant": [
+            1
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.16
+        },
+        {
+          "query": "I selected Others as my reason for a birth certificate, what must I do next?",
+          "retrieved": [
+            3,
+            2,
+            0
+          ],
+          "relevant": [
+            1
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.16
+        },
+        {
+          "query": "which district and sector for my mom, I provide If I am applying for my own birth record but my mom lives abroad",
+          "retrieved": [
+            0,
+            9,
+            8
+          ],
+          "relevant": [
+            6
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.16
+        },
+        {
+          "query": "Does applying for a birth certificate for myself require different info than for a child?",
+          "retrieved": [
+            3,
+            2,
+            0
+          ],
+          "relevant": [
+            1,
+            3
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "how long does it take to get the certificate of being alive?",
+          "retrieved": [
+            15,
+            12,
+            14
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "how many witness are required while applying for a birth record?",
+          "retrieved": [
+            2,
+            11,
+            0
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "My father passed away. Can I still apply for a birth record?",
+          "retrieved": [
+            11,
+            0,
+            2
+          ],
+          "relevant": [
+            5
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "How many witnesses do I need for a birth record application?",
+          "retrieved": [
+            11,
+            0,
+            2
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "What is the minimum age for a witness in a birth record application?",
+          "retrieved": [
+            2,
+            11,
+            9
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "Does a witness need to give consent before being listed in a birth record?",
+          "retrieved": [
+            0,
+            15,
+            7
+          ],
+          "relevant": [
+            7
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "What phone number is collected in a birth record application?",
+          "retrieved": [
+            8,
+            2,
+            0
+          ],
+          "relevant": [
+            8,
+            7
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "Who fills in the declarant section of a birth record?",
+          "retrieved": [
+            8,
+            2,
+            9
+          ],
+          "relevant": [
+            8
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "When applying for a birth record for my child, are parent details filled automatically?",
+          "retrieved": [
+            10,
+            11,
+            2
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "What is NN in the context of a birth record application for a child?",
+          "retrieved": [
+            2,
+            11,
+            15
+          ],
+          "relevant": [
+            10
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "After choosing myself or my child on the birth record screen, what comes next?",
+          "retrieved": [
+            11,
+            2,
+            3
+          ],
+          "relevant": [
+            10,
+            4
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "I need proof that I am not married. What service do I use?",
+          "retrieved": [
+            13,
+            7,
+            1
+          ],
+          "relevant": [
+            12,
+            13
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "What is the price of the certificate of being single?",
+          "retrieved": [
+            12,
+            2,
+            13
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "How quickly can I get a certificate of being single?",
+          "retrieved": [
+            12,
+            15,
+            14
+          ],
+          "relevant": [
+            12
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "What processing office details are needed for the certificate of being single?",
+          "retrieved": [
+            15,
+            12,
+            14
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "After filling in my details for the certificate of being single, what do I do?",
+          "retrieved": [
+            15,
+            14,
+            12
+          ],
+          "relevant": [
+            13
+          ],
+          "hit@1": 0,
+          "hit@2": 0,
+          "hit@3": 0,
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "I need to prove I am alive for a government procedure. What do I apply for?",
+          "retrieved": [
+            15,
+            14,
+            11
+          ],
+          "relevant": [
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 1.0,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.14
+        },
+        {
+          "query": "Can I apply for a certificate of being alive for my child on Irembo?",
+          "retrieved": [
+            15,
+            14,
+            2
+          ],
+          "relevant": [
+            16,
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "What processing details are required for a certificate of being alive?",
+          "retrieved": [
+            15,
+            14,
+            2
+          ],
+          "relevant": [
+            14,
+            15
+          ],
+          "hit@1": 1,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.5,
+          "recall@2": 1.0,
+          "recall@3": 1.0,
+          "latency_ms": 0.15
+        },
+        {
+          "query": "What is the difference between applying for a certificate of being alive for myself versus my child?",
+          "retrieved": [
+            2,
+            15,
+            12
+          ],
+          "relevant": [
+            14,
+            15
+          ],
+          "hit@1": 0,
+          "hit@2": 1,
+          "hit@3": 1,
+          "recall@1": 0.0,
+          "recall@2": 0.5,
+          "recall@3": 0.5,
+          "latency_ms": 0.15
         }
       ]
     }
@@ -773,237 +3621,451 @@
     {
       "name": "Offline-Stub (rag_basic)",
       "json_compliance": 1.0,
-      "action_accuracy": 0.75,
-      "keyword_relevance": 0.3,
-      "avg_word_count": 20.25,
+      "action_accuracy": 0.449,
+      "keyword_relevance": 0.2211,
+      "avg_word_count": 20.59,
       "avg_latency_ms": 0.0,
-      "composite_score": 0.6888,
+      "composite_score": 0.6032,
       "per_query": [
         {
-          "query": "I want to apply for a birth certificate",
+          "query": "What birth services are available on Irembo?",
           "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "Based on available information: To apply for a birth certificate on Irembo, go to irembo. What is your NID?",
-          "kw_relevance": 0.6,
-          "word_count": 19,
+          "expected_act": "clarify",
+          "message": "Based on available information: Irembo Birth Services menu has exactly two sub-options to choose from: Birth Cer. What i",
+          "kw_relevance": 0.5,
+          "word_count": 21,
           "latency_ms": 0.0
         },
         {
-          "query": "How much does a birth certificate cost?",
+          "query": "how much i am supposed to pay for a birth record",
           "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "Based on available information: To apply for a birth certificate on Irembo, go to irembo. What is your NID?",
+          "expected_act": "clarify",
+          "message": "Based on available information: Birth Record \u2014 processing details section: select the processing office district. What i",
           "kw_relevance": 0.0,
           "word_count": 19,
           "latency_ms": 0.0
         },
         {
-          "query": "I need a new national ID card",
+          "query": "What reasons can I select when requesting a birth certificate?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Birth Certificate application for yourself: you must select the processing offic. What i",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What do I fill in when applying for a birth certificate for myself?",
           "action": "ask_user",
           "expected_act": "ask_user",
-          "message": "Based on available information: To apply for a National ID (NID) on Irembo, navigate to the Identity Documents s. What i",
-          "kw_relevance": 0.6,
+          "message": "Based on available information: Certificate of Being Alive for yourself: click Apply, fill in processing details. What i",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is required when applying for a birth certificate for my child?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Birth Certificate for a child: the only extra field required is the child's ID n. What i",
+          "kw_relevance": 0.333,
           "word_count": 23,
           "latency_ms": 0.0
         },
         {
-          "query": "My NID was stolen, how do I replace it?",
+          "query": "What is the first question asked when applying for a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Birth Record first step: after clicking Apply you are asked whether the applicat. What i",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What applicant details do I provide for a birth record for myself?",
           "action": "ask_user",
           "expected_act": "ask_user",
-          "message": "Based on available information: East African Community (EAC) citizens (Kenya, Uganda, Tanzania, Burundi, South S. What i",
+          "message": "Based on available information: Birth Record for yourself \u2014 applicant details section: select your identificatio. What i",
           "kw_relevance": 0.0,
           "word_count": 19,
           "latency_ms": 0.0
         },
         {
-          "query": "I want to renew my driving licence",
+          "query": "I want to apply for a birth record but my father is deceased what should I provide?",
           "action": "ask_user",
           "expected_act": "ask_user",
-          "message": "Based on available information: A driving licence takes 15-20 working days to process after successful submissio. What i",
-          "kw_relevance": 0.2,
-          "word_count": 20,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "How do I get a marriage certificate?",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "Based on available information: Marriage certificates on Irembo are issued under Civil Status > Marriage Certifi. What i",
-          "kw_relevance": 0.4,
-          "word_count": 20,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "I forgot my Irembo password",
-          "action": "ask_user",
-          "expected_act": "clarify",
-          "message": "Based on available information: If you forget your Irembo password, click 'Forgot Password' on the login page an. What i",
-          "kw_relevance": 0.4,
+          "message": "Based on available information: Birth Record \u2014 father's details section: if the father is deceased his last plac. What i",
+          "kw_relevance": 0.0,
           "word_count": 22,
           "latency_ms": 0.0
         },
         {
-          "query": "How do I pay on Irembo?",
+          "query": "What do I enter for my mother while applying for my own birth record on irembo",
           "action": "ask_user",
           "expected_act": "ask_user",
-          "message": "Based on available information: East African Community (EAC) citizens (Kenya, Uganda, Tanzania, Burundi, South S. What i",
+          "message": "Based on available information: Birth Record for yourself \u2014 applicant details section: select your identificatio. What i",
           "kw_relevance": 0.0,
           "word_count": 19,
           "latency_ms": 0.0
         },
         {
-          "query": "My OTP expired what do I do",
+          "query": "Who is allowed to be a witness in a birth record application?",
           "action": "ask_user",
           "expected_act": "clarify",
-          "message": "Based on available information: East African Community (EAC) citizens (Kenya, Uganda, Tanzania, Burundi, South S. What i",
+          "message": "Based on available information: Birth Record \u2014 witness section: two witnesses are required. What is your NID?",
           "kw_relevance": 0.0,
+          "word_count": 17,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Can a parent of the applicant serve as a witness for a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Birth Record \u2014 witness section: two witnesses are required. What is your NID?",
+          "kw_relevance": 0.25,
+          "word_count": 17,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What information is collected for each witness in a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Birth Record \u2014 witness section: two witnesses are required. What is your NID?",
+          "kw_relevance": 0.0,
+          "word_count": 17,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What are the declarant details in a birth record application?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Birth Record \u2014 declarant details section: provide identification document type, . What i",
+          "kw_relevance": 0.5,
           "word_count": 19,
           "latency_ms": 0.0
         },
         {
-          "query": "I need a visa to visit Rwanda",
+          "query": "What processing details are needed to complete a birth record application?",
           "action": "ask_user",
           "expected_act": "ask_user",
-          "message": "Based on available information: East African Community (EAC) citizens (Kenya, Uganda, Tanzania, Burundi, South S. What i",
-          "kw_relevance": 0.2,
-          "word_count": 19,
+          "message": "Based on available information: Birth Record for a child: provide the child's identification document type \u2014 eit. What i",
+          "kw_relevance": 0.0,
+          "word_count": 21,
           "latency_ms": 0.0
         },
         {
-          "query": "How do I register my business in Rwanda?",
+          "query": "I want to apply for a birth record for my child, what do I need?",
           "action": "ask_user",
           "expected_act": "ask_user",
-          "message": "Based on available information: To log in to Irembo, enter your registered phone number and password on the logi. What i",
-          "kw_relevance": 0.2,
+          "message": "Based on available information: Birth Record first step: after clicking Apply you are asked whether the applicat. What i",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What document types are accepted for a child when applying for a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Birth Record for a child: provide the child's identification document type \u2014 eit. What i",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How long does it take to get a certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Certificate of Being Single: processing time is 1 day and the price is RWF 500. What is ",
+          "kw_relevance": 1.0,
           "word_count": 23,
           "latency_ms": 0.0
         },
         {
-          "query": "What is the Irembo support number?",
+          "query": "How much does a certificate of being single cost on Irembo?",
           "action": "ask_user",
           "expected_act": "clarify",
-          "message": "Based on available information: The Irembo support hotline is 3535, available Monday to Friday 7am\u20139pm and Satur. What i",
+          "message": "Based on available information: Certificate of Being Single: processing time is 1 day and the price is RWF 500. What is ",
           "kw_relevance": 1.0,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What steps do I follow to apply for a certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Certificate of Being Single application steps: click Apply, then provide process. What i",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the first step when applying for a certificate of being alive?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Certificate of Being Alive for a child: provide the child's ID in addition to th. What i",
+          "kw_relevance": 0.333,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What fields do I fill in for a certificate of being alive for myself?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Certificate of Being Alive for yourself: click Apply, fill in processing details. What i",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What extra field is required for a certificate of being alive for a child?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Birth Certificate for a child: the only extra field required is the child's ID n. What i",
+          "kw_relevance": 0.5,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I get a birth certificate on Irembo?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Irembo Birth Services menu has exactly two sub-options to choose from: Birth Cer. What i",
+          "kw_relevance": 0.25,
           "word_count": 21,
           "latency_ms": 0.0
-        }
-      ]
-    },
-    {
-      "name": "Offline-Stub (baseline)",
-      "json_compliance": 1.0,
-      "action_accuracy": 0.75,
-      "keyword_relevance": 0.2167,
-      "avg_word_count": 16,
-      "avg_latency_ms": 0.0,
-      "composite_score": 0.685,
-      "per_query": [
+        },
         {
-          "query": "I want to apply for a birth certificate",
+          "query": "how much does a certificate of being alive cost?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Certificate of Being Alive for a child: provide the child's ID in addition to th. What i",
+          "kw_relevance": 0.0,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I want to apply for a birth record, can my mom be my witness ",
           "action": "ask_user",
           "expected_act": "ask_user",
-          "message": "Could you tell me more about your request for: I want to apply for a birth certificate?",
-          "kw_relevance": 0.2,
+          "message": "Based on available information: Birth Record \u2014 witness section: two witnesses are required. What is your NID?",
+          "kw_relevance": 0.0,
           "word_count": 17,
           "latency_ms": 0.0
         },
         {
-          "query": "How much does a birth certificate cost?",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "Could you tell me more about your request for: How much does a birth certificate cost??",
-          "kw_relevance": 0.0,
-          "word_count": 16,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "I need a new national ID card",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "Could you tell me more about your request for: I need a new national ID card?",
-          "kw_relevance": 0.2,
-          "word_count": 16,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "My NID was stolen, how do I replace it?",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "Could you tell me more about your request for: My NID was stolen, how do I replace it??",
-          "kw_relevance": 0.25,
-          "word_count": 18,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "I want to renew my driving licence",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "Could you tell me more about your request for: I want to renew my driving licence?",
-          "kw_relevance": 0.2,
-          "word_count": 16,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "How do I get a marriage certificate?",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "Could you tell me more about your request for: How do I get a marriage certificate??",
-          "kw_relevance": 0.2,
-          "word_count": 16,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "I forgot my Irembo password",
+          "query": "What happens after I fill in my birth certificate application details?",
           "action": "ask_user",
           "expected_act": "clarify",
-          "message": "Could you tell me more about your request for: I forgot my Irembo password?",
-          "kw_relevance": 0.4,
-          "word_count": 14,
+          "message": "Based on available information: Certificate of Being Alive for yourself: click Apply, fill in processing details. What i",
+          "kw_relevance": 0.0,
+          "word_count": 20,
           "latency_ms": 0.0
         },
         {
-          "query": "How do I pay on Irembo?",
+          "query": "I selected Others as my reason for a birth certificate, what must I do next?",
           "action": "ask_user",
           "expected_act": "ask_user",
-          "message": "Could you tell me more about your request for: How do I pay on Irembo??",
+          "message": "Based on available information: Birth Certificate application for yourself: you must select the processing offic. What i",
           "kw_relevance": 0.0,
-          "word_count": 15,
+          "word_count": 19,
           "latency_ms": 0.0
         },
         {
-          "query": "My OTP expired what do I do",
+          "query": "which district and sector for my mom, I provide If I am applying for my own birth record but my mom lives abroad",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Birth Record \u2014 father's details section: if the father is deceased his last plac. What i",
+          "kw_relevance": 0.0,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Does applying for a birth certificate for myself require different info than for a child?",
           "action": "ask_user",
           "expected_act": "clarify",
-          "message": "Could you tell me more about your request for: My OTP expired what do I do?",
+          "message": "Based on available information: Birth Certificate for a child: the only extra field required is the child's ID n. What i",
+          "kw_relevance": 0.0,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "how long does it take to get the certificate of being alive?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Certificate of Being Alive for a child: provide the child's ID in addition to th. What i",
+          "kw_relevance": 0.0,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "how many witness are required while applying for a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Birth Record \u2014 witness section: two witnesses are required. What is your NID?",
+          "kw_relevance": 0.333,
+          "word_count": 17,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "My father passed away. Can I still apply for a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Birth Record \u2014 father's details section: if the father is deceased his last plac. What i",
+          "kw_relevance": 0.333,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How many witnesses do I need for a birth record application?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Birth Record \u2014 witness section: two witnesses are required. What is your NID?",
+          "kw_relevance": 1.0,
+          "word_count": 17,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the minimum age for a witness in a birth record application?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Birth Certificate for a child: the only extra field required is the child's ID n. What i",
+          "kw_relevance": 0.0,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Does a witness need to give consent before being listed in a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Birth Record \u2014 witness section: two witnesses are required. What is your NID?",
           "kw_relevance": 0.5,
-          "word_count": 16,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "I need a visa to visit Rwanda",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "Could you tell me more about your request for: I need a visa to visit Rwanda?",
-          "kw_relevance": 0.2,
-          "word_count": 16,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "How do I register my business in Rwanda?",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "Could you tell me more about your request for: How do I register my business in Rwanda??",
-          "kw_relevance": 0.2,
           "word_count": 17,
           "latency_ms": 0.0
         },
         {
-          "query": "What is the Irembo support number?",
+          "query": "What phone number is collected in a birth record application?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Birth Record \u2014 declarant details section: provide identification document type, . What i",
+          "kw_relevance": 0.333,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Who fills in the declarant section of a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Birth Record \u2014 declarant details section: provide identification document type, . What i",
+          "kw_relevance": 0.667,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "When applying for a birth record for my child, are parent details filled automatically?",
           "action": "ask_user",
           "expected_act": "clarify",
-          "message": "Could you tell me more about your request for: What is the Irembo support number??",
-          "kw_relevance": 0.25,
-          "word_count": 15,
+          "message": "Based on available information: Birth Record for a child: provide the child's identification document type \u2014 eit. What i",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is NN in the context of a birth record application for a child?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Birth Record for a child: provide the child's identification document type \u2014 eit. What i",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "After choosing myself or my child on the birth record screen, what comes next?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Birth Record first step: after clicking Apply you are asked whether the applicat. What i",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need proof that I am not married. What service do I use?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Birth Record \u2014 witness section: two witnesses are required. What is your NID?",
+          "kw_relevance": 0.0,
+          "word_count": 17,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the price of the certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Certificate of Being Single: processing time is 1 day and the price is RWF 500. What is ",
+          "kw_relevance": 1.0,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How quickly can I get a certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Certificate of Being Single: processing time is 1 day and the price is RWF 500. What is ",
+          "kw_relevance": 1.0,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What processing office details are needed for the certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Certificate of Being Single application steps: click Apply, then provide process. What i",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "After filling in my details for the certificate of being single, what do I do?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Certificate of Being Single: processing time is 1 day and the price is RWF 500. What is ",
+          "kw_relevance": 0.0,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need to prove I am alive for a government procedure. What do I apply for?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Certificate of Being Alive for a child: provide the child's ID in addition to th. What i",
+          "kw_relevance": 0.667,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Can I apply for a certificate of being alive for my child on Irembo?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Certificate of Being Alive for a child: provide the child's ID in addition to th. What i",
+          "kw_relevance": 0.333,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What processing details are required for a certificate of being alive?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Based on available information: Certificate of Being Alive for a child: provide the child's ID in addition to th. What i",
+          "kw_relevance": 0.0,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the difference between applying for a certificate of being alive for myself versus my child?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Based on available information: Certificate of Being Alive for a child: provide the child's ID in addition to th. What i",
+          "kw_relevance": 0.0,
+          "word_count": 23,
           "latency_ms": 0.0
         }
       ]
@@ -1011,68 +4073,23 @@
     {
       "name": "Offline-Stub (rag_guided)",
       "json_compliance": 1.0,
-      "action_accuracy": 0.75,
-      "keyword_relevance": 0.0542,
+      "action_accuracy": 0.449,
+      "keyword_relevance": 0.0,
       "avg_word_count": 11,
-      "avg_latency_ms": 0.02,
-      "composite_score": 0.6613,
+      "avg_latency_ms": 0.01,
+      "composite_score": 0.5848,
       "per_query": [
         {
-          "query": "I want to apply for a birth certificate",
+          "query": "What birth services are available on Irembo?",
           "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "This service costs a standard fee. Please provide your National ID.",
-          "kw_relevance": 0.2,
-          "word_count": 11,
-          "latency_ms": 0.2
-        },
-        {
-          "query": "How much does a birth certificate cost?",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "This service costs a standard fee. Please provide your National ID.",
-          "kw_relevance": 0.25,
-          "word_count": 11,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "I need a new national ID card",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "This service costs a standard fee. Please provide your National ID.",
-          "kw_relevance": 0.2,
-          "word_count": 11,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "My NID was stolen, how do I replace it?",
-          "action": "ask_user",
-          "expected_act": "ask_user",
+          "expected_act": "clarify",
           "message": "This service costs a standard fee. Please provide your National ID.",
           "kw_relevance": 0.0,
           "word_count": 11,
-          "latency_ms": 0.0
+          "latency_ms": 0.1
         },
         {
-          "query": "I want to renew my driving licence",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "This service costs a standard fee. Please provide your National ID.",
-          "kw_relevance": 0.0,
-          "word_count": 11,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "How do I get a marriage certificate?",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "This service costs a standard fee. Please provide your National ID.",
-          "kw_relevance": 0.0,
-          "word_count": 11,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "I forgot my Irembo password",
+          "query": "how much i am supposed to pay for a birth record",
           "action": "ask_user",
           "expected_act": "clarify",
           "message": "This service costs a standard fee. Please provide your National ID.",
@@ -1081,16 +4098,7 @@
           "latency_ms": 0.0
         },
         {
-          "query": "How do I pay on Irembo?",
-          "action": "ask_user",
-          "expected_act": "ask_user",
-          "message": "This service costs a standard fee. Please provide your National ID.",
-          "kw_relevance": 0.0,
-          "word_count": 11,
-          "latency_ms": 0.0
-        },
-        {
-          "query": "My OTP expired what do I do",
+          "query": "What reasons can I select when requesting a birth certificate?",
           "action": "ask_user",
           "expected_act": "clarify",
           "message": "This service costs a standard fee. Please provide your National ID.",
@@ -1099,7 +4107,7 @@
           "latency_ms": 0.0
         },
         {
-          "query": "I need a visa to visit Rwanda",
+          "query": "What do I fill in when applying for a birth certificate for myself?",
           "action": "ask_user",
           "expected_act": "ask_user",
           "message": "This service costs a standard fee. Please provide your National ID.",
@@ -1108,7 +4116,7 @@
           "latency_ms": 0.0
         },
         {
-          "query": "How do I register my business in Rwanda?",
+          "query": "What is required when applying for a birth certificate for my child?",
           "action": "ask_user",
           "expected_act": "ask_user",
           "message": "This service costs a standard fee. Please provide your National ID.",
@@ -1117,7 +4125,394 @@
           "latency_ms": 0.0
         },
         {
-          "query": "What is the Irembo support number?",
+          "query": "What is the first question asked when applying for a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What applicant details do I provide for a birth record for myself?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I want to apply for a birth record but my father is deceased what should I provide?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What do I enter for my mother while applying for my own birth record on irembo",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Who is allowed to be a witness in a birth record application?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Can a parent of the applicant serve as a witness for a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What information is collected for each witness in a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What are the declarant details in a birth record application?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What processing details are needed to complete a birth record application?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I want to apply for a birth record for my child, what do I need?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What document types are accepted for a child when applying for a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How long does it take to get a certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How much does a certificate of being single cost on Irembo?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What steps do I follow to apply for a certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the first step when applying for a certificate of being alive?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What fields do I fill in for a certificate of being alive for myself?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What extra field is required for a certificate of being alive for a child?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I get a birth certificate on Irembo?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "how much does a certificate of being alive cost?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I want to apply for a birth record, can my mom be my witness ",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What happens after I fill in my birth certificate application details?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I selected Others as my reason for a birth certificate, what must I do next?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "which district and sector for my mom, I provide If I am applying for my own birth record but my mom lives abroad",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Does applying for a birth certificate for myself require different info than for a child?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "how long does it take to get the certificate of being alive?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "how many witness are required while applying for a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "My father passed away. Can I still apply for a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How many witnesses do I need for a birth record application?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the minimum age for a witness in a birth record application?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Does a witness need to give consent before being listed in a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What phone number is collected in a birth record application?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Who fills in the declarant section of a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "When applying for a birth record for my child, are parent details filled automatically?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is NN in the context of a birth record application for a child?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "After choosing myself or my child on the birth record screen, what comes next?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need proof that I am not married. What service do I use?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the price of the certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How quickly can I get a certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What processing office details are needed for the certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "After filling in my details for the certificate of being single, what do I do?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need to prove I am alive for a government procedure. What do I apply for?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Can I apply for a certificate of being alive for my child on Irembo?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What processing details are required for a certificate of being alive?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "This service costs a standard fee. Please provide your National ID.",
+          "kw_relevance": 0.0,
+          "word_count": 11,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the difference between applying for a certificate of being alive for myself versus my child?",
           "action": "ask_user",
           "expected_act": "clarify",
           "message": "This service costs a standard fee. Please provide your National ID.",
@@ -1126,73 +4521,525 @@
           "latency_ms": 0.0
         }
       ]
+    },
+    {
+      "name": "Offline-Stub (baseline)",
+      "json_compliance": 1.0,
+      "action_accuracy": 0.449,
+      "keyword_relevance": 0.0884,
+      "avg_word_count": 20.39,
+      "avg_latency_ms": 0.0,
+      "composite_score": 0.5644,
+      "per_query": [
+        {
+          "query": "What birth services are available on Irembo?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: What birth services are available on Irembo??",
+          "kw_relevance": 0.0,
+          "word_count": 16,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "how much i am supposed to pay for a birth record",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: how much i am supposed to pay for a birth record?",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What reasons can I select when requesting a birth certificate?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: What reasons can I select when requesting a birth certificat?",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What do I fill in when applying for a birth certificate for myself?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What do I fill in when applying for a birth certificate for ?",
+          "kw_relevance": 0.0,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is required when applying for a birth certificate for my child?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What is required when applying for a birth certificate for m?",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the first question asked when applying for a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: What is the first question asked when applying for a birth record?",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What applicant details do I provide for a birth record for myself?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What applicant details do I provide for a birth record for m?",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I want to apply for a birth record but my father is deceased what should I provide?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: I want to apply for a birth record but my father is deceased?",
+          "kw_relevance": 0.0,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What do I enter for my mother while applying for my own birth record on irembo",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What do I enter for my mother while applying for my own birt?",
+          "kw_relevance": 0.0,
+          "word_count": 22,
+          "latency_ms": 0.1
+        },
+        {
+          "query": "Who is allowed to be a witness in a birth record application?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: Who is allowed to be a witness in a birth record application?",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Can a parent of the applicant serve as a witness for a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: Can a parent of the applicant serve as a witness for a birth?",
+          "kw_relevance": 0.25,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What information is collected for each witness in a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What information is collected for each witness in a birth re?",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What are the declarant details in a birth record application?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What are the declarant details in a birth record application?",
+          "kw_relevance": 0.25,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What processing details are needed to complete a birth record application?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What processing details are needed to complete a birth recor?",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I want to apply for a birth record for my child, what do I need?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: I want to apply for a birth record for my child, what do I n?",
+          "kw_relevance": 0.0,
+          "word_count": 24,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What document types are accepted for a child when applying for a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What document types are accepted for a child when applying f?",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How long does it take to get a certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: How long does it take to get a certificate of being single??",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How much does a certificate of being single cost on Irembo?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: How much does a certificate of being single cost on Irembo??",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What steps do I follow to apply for a certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What steps do I follow to apply for a certificate of being s?",
+          "kw_relevance": 0.0,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the first step when applying for a certificate of being alive?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: What is the first step when applying for a certificate of be?",
+          "kw_relevance": 0.333,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What fields do I fill in for a certificate of being alive for myself?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What fields do I fill in for a certificate of being alive fo?",
+          "kw_relevance": 0.0,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What extra field is required for a certificate of being alive for a child?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What extra field is required for a certificate of being aliv?",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How do I get a birth certificate on Irembo?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: How do I get a birth certificate on Irembo??",
+          "kw_relevance": 0.0,
+          "word_count": 18,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "how much does a certificate of being alive cost?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: how much does a certificate of being alive cost??",
+          "kw_relevance": 0.0,
+          "word_count": 18,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I want to apply for a birth record, can my mom be my witness ",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: I want to apply for a birth record, can my mom be my witness?",
+          "kw_relevance": 0.0,
+          "word_count": 23,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What happens after I fill in my birth certificate application details?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: What happens after I fill in my birth certificate applicatio?",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I selected Others as my reason for a birth certificate, what must I do next?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: I selected Others as my reason for a birth certificate, what?",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "which district and sector for my mom, I provide If I am applying for my own birth record but my mom lives abroad",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: which district and sector for my mom, I provide If I am appl?",
+          "kw_relevance": 0.0,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Does applying for a birth certificate for myself require different info than for a child?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: Does applying for a birth certificate for myself require dif?",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "how long does it take to get the certificate of being alive?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: how long does it take to get the certificate of being alive??",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "how many witness are required while applying for a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: how many witness are required while applying for a birth rec?",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "My father passed away. Can I still apply for a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: My father passed away. Can I still apply for a birth record??",
+          "kw_relevance": 0.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How many witnesses do I need for a birth record application?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: How many witnesses do I need for a birth record application??",
+          "kw_relevance": 0.5,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the minimum age for a witness in a birth record application?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: What is the minimum age for a witness in a birth record appl?",
+          "kw_relevance": 0.0,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Does a witness need to give consent before being listed in a birth record?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: Does a witness need to give consent before being listed in a?",
+          "kw_relevance": 1.0,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What phone number is collected in a birth record application?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What phone number is collected in a birth record application?",
+          "kw_relevance": 0.333,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Who fills in the declarant section of a birth record?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: Who fills in the declarant section of a birth record??",
+          "kw_relevance": 0.333,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "When applying for a birth record for my child, are parent details filled automatically?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: When applying for a birth record for my child, are parent de?",
+          "kw_relevance": 0.5,
+          "word_count": 21,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is NN in the context of a birth record application for a child?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: What is NN in the context of a birth record application for ?",
+          "kw_relevance": 0.5,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "After choosing myself or my child on the birth record screen, what comes next?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: After choosing myself or my child on the birth record screen?",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need proof that I am not married. What service do I use?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: I need proof that I am not married. What service do I use??",
+          "kw_relevance": 0.0,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the price of the certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: What is the price of the certificate of being single??",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "How quickly can I get a certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: How quickly can I get a certificate of being single??",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What processing office details are needed for the certificate of being single?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What processing office details are needed for the certificate?",
+          "kw_relevance": 0.0,
+          "word_count": 18,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "After filling in my details for the certificate of being single, what do I do?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: After filling in my details for the certificate of being sin?",
+          "kw_relevance": 0.0,
+          "word_count": 20,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "I need to prove I am alive for a government procedure. What do I apply for?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: I need to prove I am alive for a government procedure. What ?",
+          "kw_relevance": 0.0,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "Can I apply for a certificate of being alive for my child on Irembo?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: Can I apply for a certificate of being alive for my child on?",
+          "kw_relevance": 0.333,
+          "word_count": 22,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What processing details are required for a certificate of being alive?",
+          "action": "ask_user",
+          "expected_act": "ask_user",
+          "message": "Could you tell me more about your request for: What processing details are required for a certificate of be?",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        },
+        {
+          "query": "What is the difference between applying for a certificate of being alive for myself versus my child?",
+          "action": "ask_user",
+          "expected_act": "clarify",
+          "message": "Could you tell me more about your request for: What is the difference between applying for a certificate of?",
+          "kw_relevance": 0.0,
+          "word_count": 19,
+          "latency_ms": 0.0
+        }
+      ]
     }
   ],
   "combinations_ranked": [
     {
-      "retriever": "BM25",
-      "generator": "Offline-Stub (rag_basic)",
-      "combined_score": 0.6044
-    },
-    {
-      "retriever": "Semantic (TF-IDF cosine)",
-      "generator": "Offline-Stub (rag_basic)",
-      "combined_score": 0.6044
-    },
-    {
       "retriever": "Hybrid BM25+Semantic (RRF)",
       "generator": "Offline-Stub (rag_basic)",
-      "combined_score": 0.6044
-    },
-    {
-      "retriever": "BM25",
-      "generator": "Offline-Stub (baseline)",
-      "combined_score": 0.6026
-    },
-    {
-      "retriever": "Semantic (TF-IDF cosine)",
-      "generator": "Offline-Stub (baseline)",
-      "combined_score": 0.6026
-    },
-    {
-      "retriever": "Hybrid BM25+Semantic (RRF)",
-      "generator": "Offline-Stub (baseline)",
-      "combined_score": 0.6026
-    },
-    {
-      "retriever": "BM25",
-      "generator": "Offline-Stub (rag_guided)",
-      "combined_score": 0.5907
-    },
-    {
-      "retriever": "Semantic (TF-IDF cosine)",
-      "generator": "Offline-Stub (rag_guided)",
-      "combined_score": 0.5907
+      "combined_score": 0.6819
     },
     {
       "retriever": "Hybrid BM25+Semantic (RRF)",
       "generator": "Offline-Stub (rag_guided)",
-      "combined_score": 0.5907
+      "combined_score": 0.6728
+    },
+    {
+      "retriever": "Semantic (TF-IDF cosine)",
+      "generator": "Offline-Stub (rag_basic)",
+      "combined_score": 0.6712
+    },
+    {
+      "retriever": "Hybrid BM25+Semantic (RRF)",
+      "generator": "Offline-Stub (baseline)",
+      "combined_score": 0.6626
+    },
+    {
+      "retriever": "Semantic (TF-IDF cosine)",
+      "generator": "Offline-Stub (rag_guided)",
+      "combined_score": 0.662
+    },
+    {
+      "retriever": "BM25",
+      "generator": "Offline-Stub (rag_basic)",
+      "combined_score": 0.6546
+    },
+    {
+      "retriever": "Semantic (TF-IDF cosine)",
+      "generator": "Offline-Stub (baseline)",
+      "combined_score": 0.6518
+    },
+    {
+      "retriever": "BM25",
+      "generator": "Offline-Stub (rag_guided)",
+      "combined_score": 0.6455
+    },
+    {
+      "retriever": "BM25",
+      "generator": "Offline-Stub (baseline)",
+      "combined_score": 0.6353
     },
     {
       "retriever": "Keyword (TF-IDF count)",
       "generator": "Offline-Stub (rag_basic)",
-      "combined_score": 0.5822
-    },
-    {
-      "retriever": "Keyword (TF-IDF count)",
-      "generator": "Offline-Stub (baseline)",
-      "combined_score": 0.5803
+      "combined_score": 0.5199
     },
     {
       "retriever": "Keyword (TF-IDF count)",
       "generator": "Offline-Stub (rag_guided)",
-      "combined_score": 0.5685
+      "combined_score": 0.5108
+    },
+    {
+      "retriever": "Keyword (TF-IDF count)",
+      "generator": "Offline-Stub (baseline)",
+      "combined_score": 0.5006
     }
   ],
   "recommendation": {
-    "retriever": "BM25",
+    "retriever": "Hybrid BM25+Semantic (RRF)",
     "generator": "Offline-Stub (rag_basic)",
-    "combined_score": 0.6044
+    "combined_score": 0.6819
   }
 }
