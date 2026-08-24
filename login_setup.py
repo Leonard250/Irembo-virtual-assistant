@@ -304,6 +304,32 @@ def _run_voice_popup(speak_fn, listen_fn) -> bool:
 # ================================================================
 # Public entry point
 # ================================================================
+def run_switch_account(speak_fn, listen_fn) -> bool:
+    """
+    Call this when the user asks to switch/change Irembo accounts on this
+    device. Deliberately does NOT clear the existing credentials first —
+    save_credentials() overwrites the old entry only once a new login is
+    fully captured and confirmed, so if the user cancels partway through
+    (voice or text), the previous working login is untouched instead of
+    leaving the device with no account at all.
+    Returns True if a new login was saved, False if kept the old one.
+    """
+    speak_fn(
+        "Are you sure you want to switch to a different Irembo account on this device? "
+        "Say yes to continue."
+    )
+    confirm = listen_fn(timeout=15)
+    if not confirm or "yes" not in confirm.lower():
+        speak_fn("Okay, keeping your current account.")
+        return False
+
+    speak_fn(
+        "Let's set up the new account. Your current login will only be "
+        "replaced once the new one is saved."
+    )
+    return run_login_setup(speak_fn, listen_fn)
+
+
 def run_login_setup(speak_fn, listen_fn) -> bool:
     """
     Call this once at startup when vault.has_credentials() is False.
